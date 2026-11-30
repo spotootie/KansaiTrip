@@ -122,6 +122,11 @@
         "Added explicit verified/needs-verification handling so missing facts are not invented.",
         "Added Wikipedia, official website where identified, and Google Maps resources."
       ]
+    },
+    {
+      "version": "r4-p1",
+      "date": "2026-11-30",
+      "summary": "Wanderlog update for Dec 5–19: new stops and bookings; KAMON HOTEL Namba replaces MACHIYA HOTEL; 木下ビル added for Dec 12–19; Dec 15–19 are no longer open. PR 407 retained."
     }
   ]
 }

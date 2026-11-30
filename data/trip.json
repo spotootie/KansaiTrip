@@ -1,5 +1,5 @@
 {
-  "version": "r2-p12",
+  "version": "r4-p1",
   "trip": {
     "id": "kansai-adventure-2026",
     "title": "Kansai Adventure",
@@ -238,18 +238,19 @@
       "startDate": "2026-12-05",
       "endDate": "2026-12-19",
       "description": "Friends itinerary from the supplied Wanderlog/PDF itinerary. Georgia, Raph, and Arth remain in Japan from Dec 12 onward after Carlos and Isay (The Navis) return to Manila.",
-      "sourceNote": "Source itinerary covers Dec 5–19, 2026. Dec 15–19 are explicitly open/unplanned in the supplied itinerary.",
+      "sourceNote": "Updated from the supplied Wanderlog itinerary (Dec 5–19, 2026) on 2026-11-30.",
       "days": [
         {
           "date": "2026-12-05",
           "city": "Kyoto",
           "title": "Arrive in Kyoto",
-          "subtitle": "Kansai Airport → Kyoto → Gion / Kawaramachi",
+          "subtitle": "Kansai Airport → Kyoto → Kawaramachi",
           "stops": [
             {
               "placeId": "kix",
-              "type": "arrival",
-              "title": "Kansai International Airport"
+              "type": "airport",
+              "title": "Kansai International Airport",
+              "note": "JR Haruka booked via Klook"
             },
             {
               "placeId": "kyoto-station",
@@ -259,8 +260,38 @@
             {
               "placeId": "55-yumiyacho",
               "type": "hotel",
-              "title": "55 Yumiyachō — Kyoto base",
-              "note": "Check-in listed at 3:00 PM"
+              "title": "55 Yumiyachō",
+              "note": "Check-in 3:00 PM"
+            },
+            {
+              "placeId": "nishiki-tenmangu",
+              "type": "attraction",
+              "title": "Nishiki Tenmangu Shrine"
+            },
+            {
+              "placeId": "honeys-kyoto",
+              "type": "shopping",
+              "title": "Honeys"
+            },
+            {
+              "placeId": "animate-kyoto",
+              "type": "shopping",
+              "title": "Animate Kyoto"
+            },
+            {
+              "placeId": "b-side-label-kyoto",
+              "type": "shopping",
+              "title": "B-SIDE LABEL Kyoto Store"
+            },
+            {
+              "placeId": "chiikawa-baby-castella",
+              "type": "food",
+              "title": "ちいかわベビーカステラ 京都錦店"
+            },
+            {
+              "placeId": "gu-mina-kyoto",
+              "type": "shopping",
+              "title": "GU Mina-Kyoto"
             },
             {
               "placeId": "bookoff-kawaramachi-opa",
@@ -268,14 +299,36 @@
               "title": "BOOKOFF PLUS Kawaramachi OPA"
             },
             {
-              "placeId": "surugaya-kyoto-teramachi",
-              "type": "shopping",
-              "title": "SURUGA-YA Kyoto Teramachi Store"
+              "placeId": "55-yumiyacho",
+              "type": "hotel",
+              "title": "55 Yumiyachō"
             },
             {
-              "placeId": "menya-inoichi",
+              "placeId": "kyoto-loft",
+              "type": "shopping",
+              "title": "Kyoto LOFT"
+            },
+            {
+              "placeId": "nintendo-kyoto",
+              "type": "shopping",
+              "title": "Nintendo KYOTO"
+            },
+            {
+              "placeId": "mandarake-kyoto",
+              "type": "shopping",
+              "title": "Mandarake Kyoto"
+            },
+            {
+              "placeId": "sushi-sakaba-yoiyoi",
               "type": "food",
-              "title": "Men-ya Inoichi"
+              "title": "Sushi sakaba yoiyoi",
+              "note": "7:00 PM · booked via Instagram",
+              "status": "booked"
+            },
+            {
+              "placeId": "kyoto-ip-shoten",
+              "type": "shopping",
+              "title": "京都 IP書店"
             }
           ],
           "travelerGroup": "Group",
@@ -290,59 +343,85 @@
         {
           "date": "2026-12-06",
           "city": "Kyoto / Osaka edge",
-          "title": "Hirakata Park + Nintendo",
-          "subtitle": "Theme park morning → Nintendo afternoon",
+          "title": "Hirakata Park + Museum",
+          "subtitle": "Tempura breakfast → theme park → KYOCERA Museum",
           "stops": [
             {
-              "placeId": "cafe-roji-usagi",
+              "placeId": "tentan",
               "type": "food",
-              "title": "Cafe Roji-Usagi",
-              "note": "Breakfast"
+              "title": "天旦 | TENTAN",
+              "note": "7:30 AM · booked via TableCheck",
+              "status": "booked"
+            },
+            {
+              "placeId": "kyoto-station",
+              "type": "transit",
+              "title": "Kyoto Station"
+            },
+            {
+              "placeId": "55-yumiyacho",
+              "type": "hotel",
+              "title": "55 Yumiyachō"
+            },
+            {
+              "placeId": "hirakata-koen-station",
+              "type": "transit",
+              "title": "Hirakata-koen Station"
             },
             {
               "placeId": "hirakata-park",
               "type": "attraction",
-              "title": "Hirakata Park"
+              "title": "Hirakata Park",
+              "note": "10:00 AM"
             },
             {
-              "placeId": "nintendo-kyoto",
-              "type": "shopping",
-              "title": "Nintendo KYOTO"
+              "placeId": "55-yumiyacho",
+              "type": "hotel",
+              "title": "55 Yumiyachō"
             },
             {
-              "placeId": "nuunu-kyoto",
-              "type": "shopping",
-              "title": "Nuunu Kyoto"
+              "placeId": "kyocera-museum",
+              "type": "attraction",
+              "title": "Kyoto City KYOCERA Museum of Art",
+              "status": "booked"
             },
             {
-              "placeId": "mandarake-kyoto",
+              "placeId": "ichiban-kuji-aeon-kyoto",
               "type": "shopping",
-              "title": "Mandarake Kyoto"
+              "title": "一番くじ公式ショップ イオンモールKYOTO店"
             },
             {
-              "placeId": "b-side-label-kyoto",
-              "type": "shopping",
-              "title": "B-SIDE LABEL Kyoto Store"
-            },
-            {
-              "placeId": "honeys-kyoto",
-              "type": "shopping",
-              "title": "Honeys"
+              "placeId": "55-yumiyacho",
+              "type": "hotel",
+              "title": "55 Yumiyachō"
             },
             {
               "placeId": "sumiyaki-unafuji-kyoto",
               "type": "food",
-              "title": "Sumiyaki Unafuji Daimaru Kyoto Bettei"
+              "title": "Sumiyaki Unafuji Daimaru Kyoto Bettei",
+              "note": "7:00 PM"
             },
             {
-              "placeId": "nintendo-museum",
+              "placeId": "seven-eleven-donguribashi",
+              "type": "food",
+              "title": "7-Eleven Kyoto-Higashiyama-Donguribashi-mae"
+            },
+            {
+              "placeId": "flow-nozy-coffee",
+              "type": "food",
+              "title": "flow by nozy coffee"
+            },
+            {
+              "placeId": "55-yumiyacho",
+              "type": "hotel",
+              "title": "55 Yumiyachō",
+              "note": "Finish Monday's tasks so there is more time at Nintendo Museum"
+            },
+            {
+              "placeId": "shorenin",
               "type": "attraction",
-              "title": "Nintendo Museum"
-            },
-            {
-              "placeId": "gigo-kawaramachi-opa",
-              "type": "shopping",
-              "title": "Gigo — Kawaramachi OPA"
+              "title": "Shōrenin Temple",
+              "note": "Optional"
             }
           ],
           "travelerGroup": "Group",
@@ -357,25 +436,55 @@
         {
           "date": "2026-12-07",
           "city": "Kyoto",
-          "title": "Kimono + Gion",
-          "subtitle": "Kimono morning → Gion / Yasaka → shopping",
+          "title": "Kimono + Nintendo Museum",
+          "subtitle": "Photoshoot at Yasaka → Kenninji → Nintendo Museum",
           "stops": [
             {
-              "placeId": "andot-kyoto",
-              "type": "experience",
-              "title": "andot Kyoto kimono rental",
-              "status": "booked",
-              "note": "10:00 AM–4:30 PM window listed"
+              "placeId": "55-yumiyacho",
+              "type": "hotel",
+              "title": "55 Yumiyachō"
+            },
+            {
+              "placeId": "kiyomizu-table",
+              "type": "food",
+              "title": "Kiyomizu Table",
+              "note": "7:30 AM · optional, or konbini breakfast"
+            },
+            {
+              "placeId": "yamato-teramachi",
+              "type": "transit",
+              "title": "Yamato Transport Kyoto Teramachi Center",
+              "note": "Bring luggage 10 AM–12 PM"
+            },
+            {
+              "placeId": "gu-mina-kyoto",
+              "type": "shopping",
+              "title": "GU Mina-Kyoto",
+              "note": "Stroll Kawaramachi during photo session"
             },
             {
               "placeId": "zenkyo-an",
               "type": "attraction",
-              "title": "Zenkyo-an Temple"
+              "title": "Zenkyo-an Temple",
+              "note": "10:00 AM · open 10:00–16:30"
+            },
+            {
+              "placeId": "andot-kyoto",
+              "type": "experience",
+              "title": "andot Kyoto kimono rental",
+              "note": "Kimono rental",
+              "status": "booked"
             },
             {
               "placeId": "yasaka-shrine",
               "type": "attraction",
-              "title": "Yasaka Shrine"
+              "title": "Yasaka Shrine",
+              "note": "11:30 AM · meet photographer (contact via WhatsApp)"
+            },
+            {
+              "placeId": "geshary-coffee",
+              "type": "food",
+              "title": "GESHARY COFFEE 洛"
             },
             {
               "placeId": "jizo-do-kyoto",
@@ -383,24 +492,45 @@
               "title": "京都 JIZO堂"
             },
             {
-              "placeId": "kasokeki",
-              "type": "shopping",
-              "title": "KASOKEKI gift shop"
+              "placeId": "andot-kyoto",
+              "type": "experience",
+              "title": "andot Kyoto — return kimono"
             },
             {
-              "placeId": "gu-mina-kyoto",
-              "type": "shopping",
-              "title": "GU Mina-Kyoto"
+              "placeId": "kenninji",
+              "type": "attraction",
+              "title": "Kenninji Temple"
             },
             {
-              "placeId": "editmode",
-              "type": "shopping",
-              "title": "EDITMODE"
+              "placeId": "kyoto-station",
+              "type": "transit",
+              "title": "Kyoto Station"
+            },
+            {
+              "placeId": "ogura-station",
+              "type": "transit",
+              "title": "Ogura Station"
+            },
+            {
+              "placeId": "marurin-yoshida-tea",
+              "type": "food",
+              "title": "丸利吉田銘茶園 ニンテンドーミュージアム前店"
             },
             {
               "placeId": "nintendo-museum",
               "type": "attraction",
-              "title": "Nintendo Museum"
+              "title": "Nintendo Museum",
+              "note": "5:00 PM · bring passports/ID"
+            },
+            {
+              "placeId": "yakiniku-hiro-kiyamachi",
+              "type": "food",
+              "title": "Yakiniku HIRO Shijo-kiyamachi"
+            },
+            {
+              "placeId": "ramen-taishi",
+              "type": "food",
+              "title": "Ramen Taishi"
             }
           ],
           "travelerGroup": "Group",
@@ -416,7 +546,7 @@
           "date": "2026-12-08",
           "city": "Kyoto → Osaka",
           "title": "Move Day",
-          "subtitle": "Kyoto checkout → aquarium → Nipponbashi → Dotonbori",
+          "subtitle": "Tonkatsu → aquarium → Namba + Dotonbori",
           "stops": [
             {
               "placeId": "55-yumiyacho",
@@ -424,14 +554,43 @@
               "title": "55 Yumiyachō — check out"
             },
             {
+              "placeId": "new-babe-kyoto",
+              "type": "food",
+              "title": "New Babe Kyoto",
+              "note": "11:00 AM · booked",
+              "status": "booked"
+            },
+            {
               "placeId": "kyoto-aquarium",
               "type": "attraction",
               "title": "Kyoto Aquarium"
             },
             {
+              "placeId": "shiden-cafe",
+              "type": "food",
+              "title": "Shiden Cafe (tram car #505)"
+            },
+            {
               "placeId": "kyoto-station",
               "type": "transit",
-              "title": "Kyoto Station"
+              "title": "Kyoto Station",
+              "note": "JR Special Rapid to Osaka Station recommended"
+            },
+            {
+              "placeId": "mister-donut-kyoto-station",
+              "type": "food",
+              "title": "Mister Donut JR Kyoto Station"
+            },
+            {
+              "placeId": "umeda-station",
+              "type": "transit",
+              "title": "Umeda Station"
+            },
+            {
+              "placeId": "daimaru-museum-umeda",
+              "type": "attraction",
+              "title": "Daimaru Museum Umeda",
+              "note": "Optional · Godzilla exhibition · listed as permanently closed, verify venue"
             },
             {
               "placeId": "nippombashi-station",
@@ -439,10 +598,15 @@
               "title": "Nippombashi Station"
             },
             {
-              "placeId": "machiya-hotel",
+              "placeId": "kamon-hotel-namba",
               "type": "hotel",
-              "title": "MACHIYA HOTEL — Osaka base",
+              "title": "KAMON HOTEL Namba — check in",
               "note": "Check-in"
+            },
+            {
+              "placeId": "gee-store-osaka",
+              "type": "shopping",
+              "title": "Gee Store Osaka"
             },
             {
               "placeId": "gyomu-super-kozu",
@@ -455,19 +619,15 @@
               "title": "Dotonbori"
             },
             {
-              "placeId": "shinsaibashi-parco",
-              "type": "shopping",
-              "title": "Shinsaibashi PARCO"
-            },
-            {
-              "placeId": "surugaya-nipponbashi-otomekan",
-              "type": "shopping",
-              "title": "Surugaya Nipponbashi Otomekan"
-            },
-            {
-              "placeId": "yakiniku-hanamichi",
+              "placeId": "mugen-ramen",
               "type": "food",
-              "title": "Yakiniku Hanamichi"
+              "title": "Mugen Ramen"
+            },
+            {
+              "placeId": "namba-parks",
+              "type": "entertainment",
+              "title": "Namba Parks",
+              "note": "6F namco photoism"
             }
           ],
           "travelerGroup": "Group",
@@ -483,7 +643,7 @@
           "date": "2026-12-09",
           "city": "Osaka",
           "title": "USJ + Hozenji",
-          "subtitle": "Universal Studios Japan → Hozenji → food",
+          "subtitle": "Universal Studios Japan → Hozen-ji → dinner",
           "stops": [
             {
               "placeId": "universal-studios-japan",
@@ -491,19 +651,57 @@
               "title": "Universal Studios Japan"
             },
             {
+              "placeId": "kamon-hotel-namba",
+              "type": "hotel",
+              "title": "KAMON HOTEL Namba"
+            },
+            {
               "placeId": "hozenji",
               "type": "attraction",
               "title": "Hozen-ji"
             },
             {
-              "placeId": "okonomiyaki-houzenji-sanpei",
+              "placeId": "sakae-sushi",
               "type": "food",
-              "title": "Okonomiyaki Houzenji Sanpei"
+              "title": "Sakae Sushi"
             },
             {
-              "placeId": "mugen-ramen",
+              "placeId": "sur-pla-dotonbori",
+              "type": "entertainment",
+              "title": "サープラ大阪道頓堀あそびタウン"
+            },
+            {
+              "placeId": "tsutaya-ebisubashi",
+              "type": "shopping",
+              "title": "Tsutaya Ebisubashi"
+            },
+            {
+              "placeId": "cosme-namba",
+              "type": "shopping",
+              "title": "@cosme store"
+            },
+            {
+              "placeId": "bell-plain-lily",
+              "type": "shopping",
+              "title": "Bell・Plain×Lily"
+            },
+            {
+              "placeId": "fukutaro-honten",
               "type": "food",
-              "title": "Mugen Ramen"
+              "title": "Fukutaro Honten",
+              "note": "Walk-in waitlist"
+            },
+            {
+              "placeId": "mitsuki-teppan",
+              "type": "food",
+              "title": "Teppan Okonomiyaki Mitsuki",
+              "note": "Backup"
+            },
+            {
+              "placeId": "mitsuki-kuromon",
+              "type": "food",
+              "title": "Okonomiyaki Mitsuki Kuromon Ichiba",
+              "note": "Backup"
             }
           ],
           "travelerGroup": "Group",
@@ -518,23 +716,25 @@
         {
           "date": "2026-12-10",
           "city": "Osaka",
-          "title": "Kuromon + Den-Den + Shinsekai",
-          "subtitle": "Market → retro/anime → Shinsekai",
+          "title": "Den Den Town + Retro Osaka",
+          "subtitle": "Pizza → market → retro/anime → Shinsekai",
           "stops": [
+            {
+              "placeId": "pizza-regalo",
+              "type": "food",
+              "title": "La Pizza Napoletana Regalo",
+              "note": "Go early and reserve"
+            },
+            {
+              "placeId": "sakimoto-bakery",
+              "type": "food",
+              "title": "SAKImoto bakery",
+              "note": "Truffle shio pan"
+            },
             {
               "placeId": "kuromon-market",
               "type": "attraction",
               "title": "Kuromon Market"
-            },
-            {
-              "placeId": "ourlog-coffee-honmachi",
-              "type": "food",
-              "title": "Ourlog Coffee Honmachi"
-            },
-            {
-              "placeId": "nipponbashi-denden-town",
-              "type": "shopping",
-              "title": "Nipponbashi Denden Town"
             },
             {
               "placeId": "super-potato-ota-road",
@@ -547,14 +747,29 @@
               "title": "SURUGA-YA Ota-Road Anime and Hobby Store"
             },
             {
+              "placeId": "gamers-namba",
+              "type": "shopping",
+              "title": "Gamers Namba"
+            },
+            {
+              "placeId": "surugaya-nipponbashi-otomekan",
+              "type": "shopping",
+              "title": "Surugaya Nipponbashi Otomekan"
+            },
+            {
               "placeId": "k-books-namba-ichibankan",
               "type": "shopping",
               "title": "K-books Namba-ichibankan"
             },
             {
-              "placeId": "sakimoto-bakery",
-              "type": "food",
-              "title": "SAKImoto bakery"
+              "placeId": "animate-nipponbashi",
+              "type": "shopping",
+              "title": "Animate Osaka Nipponbashi"
+            },
+            {
+              "placeId": "taito-station-nipponbashi",
+              "type": "entertainment",
+              "title": "Taito Station Osaka-Nippombashi"
             },
             {
               "placeId": "shinsekai",
@@ -572,9 +787,19 @@
               "title": "Kushiyakiyatai Tsuruhashiotokogushi"
             },
             {
+              "placeId": "kamon-hotel-namba",
+              "type": "hotel",
+              "title": "KAMON HOTEL Namba"
+            },
+            {
               "placeId": "round1-sennichimae",
               "type": "entertainment",
               "title": "Round1 Stadium Sennichimae"
+            },
+            {
+              "placeId": "hello-sushi",
+              "type": "food",
+              "title": "Hello Sushi"
             }
           ],
           "travelerGroup": "Group",
@@ -588,45 +813,67 @@
         },
         {
           "date": "2026-12-11",
-          "city": "Osaka",
-          "title": "Otaku / Exhibition / Café Loop",
-          "subtitle": "Flexible Osaka day",
+          "city": "Nara → Osaka",
+          "title": "Nara Day Trip",
+          "subtitle": "Mount Wakakusa → Kasuga → Umeda Sky Building",
           "stops": [
             {
-              "placeId": "gee-store-osaka",
-              "type": "shopping",
-              "title": "Gee Store Osaka"
+              "placeId": "kintetsu-nara-station",
+              "type": "transit",
+              "title": "Kintetsu-Nara Station",
+              "note": "10:10 AM"
             },
             {
-              "placeId": "marmot-village",
-              "type": "shopping",
-              "title": "Marmot Village"
-            },
-            {
-              "placeId": "kuromon-market",
+              "placeId": "mount-wakakusa",
               "type": "attraction",
-              "title": "Kuromon Market",
-              "note": "Breakfast"
+              "title": "Mount Wakakusa",
+              "note": "10:10 AM · booked via Klook",
+              "status": "booked"
             },
             {
-              "placeId": "u-arts",
-              "type": "shopping",
-              "title": "U-ARTS"
-            },
-            {
-              "placeId": "tsukitoh",
-              "type": "shopping",
-              "title": "月盗"
-            },
-            {
-              "placeId": "marmot-cafe",
+              "placeId": "mizuya-chaya",
               "type": "food",
-              "title": "マーモットカフェ マーモット村大阪"
+              "title": "Mizuya Chaya"
             },
             {
-              "placeId": "dogyan",
+              "placeId": "kasuga-taisha",
+              "type": "attraction",
+              "title": "Kasugataisha Shrine"
+            },
+            {
+              "placeId": "nakatanidou",
               "type": "food",
-              "title": "Dogyan"
+              "title": "Nakatanidou"
+            },
+            {
+              "placeId": "ukimido",
+              "type": "attraction",
+              "title": "Ukimido Pavilion"
+            },
+            {
+              "placeId": "nandaimon",
+              "type": "attraction",
+              "title": "Nandaimon Gate"
+            },
+            {
+              "placeId": "en-fleur",
+              "type": "shopping",
+              "title": "en fleur"
+            },
+            {
+              "placeId": "kintetsu-nara-station",
+              "type": "transit",
+              "title": "Kintetsu-Nara Station"
+            },
+            {
+              "placeId": "kamon-hotel-namba",
+              "type": "hotel",
+              "title": "KAMON HOTEL Namba"
+            },
+            {
+              "placeId": "umeda-sky-building",
+              "type": "attraction",
+              "title": "Umeda Sky Building"
             }
           ],
           "travelerGroup": "Group",
@@ -641,8 +888,8 @@
         {
           "date": "2026-12-12",
           "city": "Osaka",
-          "title": "Kuromon + Abeno + Namba",
-          "subtitle": "Market → Abeno → Dotonbori / Namba",
+          "title": "Rest Day + Hotel Move",
+          "subtitle": "Check out → tempura → 木下ビル",
           "stops": [
             {
               "placeId": "kix",
@@ -664,34 +911,32 @@
               }
             },
             {
-              "placeId": "kuromon-market",
-              "type": "attraction",
-              "title": "Kuromon Market"
-            },
-            {
-              "placeId": "kuromonmaru",
-              "type": "shopping",
-              "title": "#kuromonmaru"
-            },
-            {
-              "placeId": "capcomix-abeno-hoop",
-              "type": "shopping",
-              "title": "CAPCOMIX Abeno Hoop"
-            },
-            {
-              "placeId": "sur-pla-dotonbori",
-              "type": "entertainment",
-              "title": "サープラ大阪道頓堀あそびタウン"
-            },
-            {
-              "placeId": "sekai-no-yamachan",
-              "type": "food",
-              "title": "Sekai no Yamachan Sennichimae"
+              "placeId": "kamon-hotel-namba",
+              "type": "hotel",
+              "title": "KAMON HOTEL Namba — check out",
+              "note": "Leave luggage"
             },
             {
               "placeId": "tempura-makino-namba",
               "type": "food",
               "title": "Tempura Makino Namba"
+            },
+            {
+              "placeId": "number-kuma",
+              "type": "food",
+              "title": "Number Kuma",
+              "note": "Night parfait"
+            },
+            {
+              "placeId": "kinoshita-building",
+              "type": "hotel",
+              "title": "木下ビル — check in",
+              "note": "Check-in"
+            },
+            {
+              "placeId": "mandarake-grand-chaos",
+              "type": "shopping",
+              "title": "Mandarake Grand Chaos"
             }
           ],
           "travelerGroup": "Group continues · The Navis depart",
@@ -705,54 +950,81 @@
         },
         {
           "date": "2026-12-13",
-          "city": "Osaka",
-          "title": "Namba + Umeda",
-          "subtitle": "Checkout → shopping → final dinner",
+          "city": "Kobe",
+          "title": "Kobe Day Trip",
+          "subtitle": "Kitano → steak lunch → harbour",
           "stops": [
             {
-              "placeId": "machiya-hotel",
+              "placeId": "kinoshita-building",
               "type": "hotel",
-              "title": "MACHIYA HOTEL — check out"
+              "title": "木下ビル"
             },
             {
-              "placeId": "tonkatsu-new-babe",
-              "type": "food",
-              "title": "Tonkatsu New Babe Namba"
+              "placeId": "ebisucho-station",
+              "type": "transit",
+              "title": "Ebisucho Station"
             },
             {
-              "placeId": "nerd-room",
+              "placeId": "sannomiya-station",
+              "type": "transit",
+              "title": "Sannomiya Station"
+            },
+            {
+              "placeId": "kitano-glass",
               "type": "shopping",
-              "title": "NERD ROOM"
+              "title": "Kitano Glass Store"
             },
             {
-              "placeId": "tokito",
-              "type": "food",
-              "title": "と木と (tokito)"
-            },
-            {
-              "placeId": "sumiyaki-unafuji-umeda",
-              "type": "food",
-              "title": "Sumiyaki Unafuji Osaka Umeda Store"
-            },
-            {
-              "placeId": "kiddy-land-umeda",
+              "placeId": "couvenir",
               "type": "shopping",
-              "title": "Kiddy Land Osaka Umeda"
+              "title": "COUVENIR"
             },
             {
-              "placeId": "hep-five",
-              "type": "shopping",
-              "title": "HEP FIVE"
-            },
-            {
-              "placeId": "honeys-namba-walk",
-              "type": "shopping",
-              "title": "HONEYS Namba Walk Store"
-            },
-            {
-              "placeId": "nikusakana-umeda",
+              "placeId": "beyond-coffee",
               "type": "food",
-              "title": "Yakiniku and seafood Nikusakana Umeda Higashidori"
+              "title": "Beyond Coffee Roasters"
+            },
+            {
+              "placeId": "ikuta-shrine",
+              "type": "attraction",
+              "title": "Ikuta Shrine"
+            },
+            {
+              "placeId": "tor-road-steak-aoyama",
+              "type": "food",
+              "title": "Tor Road Steak Aoyama",
+              "note": "1:30 PM · booked",
+              "status": "booked"
+            },
+            {
+              "placeId": "sorakuen",
+              "type": "attraction",
+              "title": "Sorakuen Garden"
+            },
+            {
+              "placeId": "nankinmachi",
+              "type": "attraction",
+              "title": "Nankinmachi"
+            },
+            {
+              "placeId": "yunyun",
+              "type": "food",
+              "title": "Yunyun"
+            },
+            {
+              "placeId": "meriken-park",
+              "type": "attraction",
+              "title": "Meriken Park"
+            },
+            {
+              "placeId": "atoa",
+              "type": "attraction",
+              "title": "átoa aquarium"
+            },
+            {
+              "placeId": "kobe-port-tower",
+              "type": "attraction",
+              "title": "Kobe Port Tower"
             }
           ],
           "travelerGroup": "Group",
@@ -765,16 +1037,54 @@
         },
         {
           "date": "2026-12-14",
-          "city": "Osaka",
-          "title": "Buffet + Open Window",
-          "subtitle": "One fixed lunch; otherwise flexible",
+          "city": "Minoh",
+          "title": "Minoh (Optional)",
+          "subtitle": "Café → pottery → temple → falls",
           "stops": [
             {
-              "placeId": "shinsaibashi-maruhana",
+              "placeId": "kinoshita-building",
+              "type": "hotel",
+              "title": "木下ビル"
+            },
+            {
+              "placeId": "yuzuya-cafe",
               "type": "food",
-              "title": "Japanese Buffet Dining Shinsaibashi Maruhana",
-              "note": "Lunch only; consider booking ahead",
-              "priceJPY": 7500
+              "title": "Franc et élégant YUZUYA CAFE"
+            },
+            {
+              "placeId": "minoh-pottery",
+              "type": "shopping",
+              "title": "箕面焼窯元"
+            },
+            {
+              "placeId": "saikoji",
+              "type": "attraction",
+              "title": "Shotengu Saikoji"
+            },
+            {
+              "placeId": "minoh-insectarium",
+              "type": "attraction",
+              "title": "Minoh Park Insectarium"
+            },
+            {
+              "placeId": "mori-no-ie",
+              "type": "attraction",
+              "title": "ぶぁるとはいむ (森の家)"
+            },
+            {
+              "placeId": "ochiaidani",
+              "type": "attraction",
+              "title": "落合谷"
+            },
+            {
+              "placeId": "hototogisu-annex",
+              "type": "attraction",
+              "title": "Kajikasō Annex Hototogisu"
+            },
+            {
+              "placeId": "minoh-falls",
+              "type": "attraction",
+              "title": "Minoh Falls"
             }
           ],
           "travelerGroup": "Group",
@@ -787,11 +1097,27 @@
         },
         {
           "date": "2026-12-15",
-          "city": "Flexible",
-          "title": "Open Day",
-          "subtitle": "No stops recorded in the supplied itinerary",
-          "status": "open",
-          "stops": [],
+          "city": "Osaka",
+          "title": "Rest Day",
+          "subtitle": "Soba → highway bus company",
+          "stops": [
+            {
+              "placeId": "kinoshita-building",
+              "type": "hotel",
+              "title": "木下ビル"
+            },
+            {
+              "placeId": "shitennoji-hayauchi",
+              "type": "food",
+              "title": "Shitennoji Hayauchi",
+              "note": "Soba · option 1"
+            },
+            {
+              "placeId": "highway-bus-terminal-umeda",
+              "type": "transit",
+              "title": "高速ターミナル梅田店"
+            }
+          ],
           "travelerGroup": "Group",
           "travelers": [
             "Georgia",
@@ -802,11 +1128,37 @@
         },
         {
           "date": "2026-12-16",
-          "city": "Flexible",
-          "title": "Open Day",
-          "subtitle": "No stops recorded in the supplied itinerary",
-          "status": "open",
-          "stops": [],
+          "city": "Osaka",
+          "title": "Umeda",
+          "subtitle": "Shopping → yakiniku → Ferris wheel",
+          "stops": [
+            {
+              "placeId": "kiddy-land-umeda",
+              "type": "shopping",
+              "title": "Kiddy Land Osaka Umeda"
+            },
+            {
+              "placeId": "cosme-osaka",
+              "type": "shopping",
+              "title": "@cosme OSAKA",
+              "note": "Skip if you visited the Namba store"
+            },
+            {
+              "placeId": "yakiniku-desse",
+              "type": "food",
+              "title": "Kuroge Wagyu & Hormone Yakiniku Desse"
+            },
+            {
+              "placeId": "lucua-osaka",
+              "type": "shopping",
+              "title": "LUCUA Osaka"
+            },
+            {
+              "placeId": "hep-five",
+              "type": "entertainment",
+              "title": "HEP FIVE"
+            }
+          ],
           "travelerGroup": "Group",
           "travelers": [
             "Georgia",
@@ -817,11 +1169,51 @@
         },
         {
           "date": "2026-12-17",
-          "city": "Flexible",
-          "title": "Open Day",
-          "subtitle": "No stops recorded in the supplied itinerary",
-          "status": "open",
-          "stops": [],
+          "city": "Osaka",
+          "title": "Rest Day + Shinsaibashi",
+          "subtitle": "PARCO → ramen → Eorzea Cafe",
+          "stops": [
+            {
+              "placeId": "kinoshita-building",
+              "type": "hotel",
+              "title": "木下ビル"
+            },
+            {
+              "placeId": "shinsaibashi-parco",
+              "type": "shopping",
+              "title": "Shinsaibashi PARCO"
+            },
+            {
+              "placeId": "ichiban-kuji-shinsaibashi",
+              "type": "shopping",
+              "title": "一番くじ公式ショップ 心斎橋PARCO店"
+            },
+            {
+              "placeId": "nuunu-osaka",
+              "type": "shopping",
+              "title": "nuunu osaka"
+            },
+            {
+              "placeId": "miyatamenji-kaettekita",
+              "type": "food",
+              "title": "Kaettekita Miyatamenji"
+            },
+            {
+              "placeId": "eorzea-cafe",
+              "type": "food",
+              "title": "FINAL FANTASY EORZEA CAFE Osaka"
+            },
+            {
+              "placeId": "miyatamenji-higashishinsaibashi",
+              "type": "food",
+              "title": "宮田麺児 (Higashishinsaibashi)"
+            },
+            {
+              "placeId": "mokphoto",
+              "type": "entertainment",
+              "title": "MokPhoto Selfie Studio"
+            }
+          ],
           "travelerGroup": "Group",
           "travelers": [
             "Georgia",
@@ -832,11 +1224,26 @@
         },
         {
           "date": "2026-12-18",
-          "city": "Flexible",
-          "title": "Open Day",
-          "subtitle": "No stops recorded in the supplied itinerary",
-          "status": "open",
-          "stops": [],
+          "city": "Osaka",
+          "title": "Last-minute Shopping",
+          "subtitle": "Lunch → yakiniku → Don Quijote",
+          "stops": [
+            {
+              "placeId": "yurari",
+              "type": "food",
+              "title": "Yurari"
+            },
+            {
+              "placeId": "itto-higashishinsaibashi",
+              "type": "food",
+              "title": "Itamae-Yakiniku Itto Higashishinsaibashi"
+            },
+            {
+              "placeId": "mega-donki-shinsekai",
+              "type": "shopping",
+              "title": "MEGA Don Quijote Shinsekai"
+            }
+          ],
           "travelerGroup": "Group",
           "travelers": [
             "Georgia",
@@ -847,11 +1254,16 @@
         },
         {
           "date": "2026-12-19",
-          "city": "Flexible",
-          "title": "Open Day",
-          "subtitle": "No stops recorded in the supplied itinerary",
-          "status": "open",
-          "stops": [],
+          "city": "Osaka",
+          "title": "Check-out Day",
+          "subtitle": "木下ビル lodging ends",
+          "stops": [
+            {
+              "placeId": "kinoshita-building",
+              "type": "hotel",
+              "title": "木下ビル — check out"
+            }
+          ],
           "travelerGroup": "Group",
           "travelers": [
             "Georgia",
@@ -886,24 +1298,12 @@
       "part": "part2",
       "source": "wanderlog",
       "links": {},
-      "usageCount": 2,
+      "usageCount": 8,
       "itineraryDates": [
         "2026-12-05",
+        "2026-12-06",
+        "2026-12-07",
         "2026-12-08"
-      ]
-    },
-    {
-      "id": "machiya-hotel",
-      "name": "MACHIYA HOTEL",
-      "category": "hotel",
-      "city": "Osaka",
-      "part": "part2",
-      "source": "wanderlog",
-      "links": {},
-      "usageCount": 2,
-      "itineraryDates": [
-        "2026-12-08",
-        "2026-12-13"
       ]
     },
     {
@@ -913,10 +1313,11 @@
       "city": "Osaka",
       "part": "shared",
       "links": {},
-      "usageCount": 2,
+      "usageCount": 3,
       "itineraryDates": [
         "2026-11-30",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-12"
       ]
     },
     {
@@ -926,9 +1327,10 @@
       "city": "Osaka",
       "part": "part1",
       "links": {},
-      "usageCount": 1,
+      "usageCount": 2,
       "itineraryDates": [
-        "2026-11-30"
+        "2026-11-30",
+        "2026-12-11"
       ]
     },
     {
@@ -1171,9 +1573,11 @@
       "city": "Kyoto",
       "part": "part2",
       "links": {},
-      "usageCount": 2,
+      "usageCount": 4,
       "itineraryDates": [
         "2026-12-05",
+        "2026-12-06",
+        "2026-12-07",
         "2026-12-08"
       ]
     },
@@ -1187,42 +1591,6 @@
       "usageCount": 1,
       "itineraryDates": [
         "2026-12-05"
-      ]
-    },
-    {
-      "id": "surugaya-kyoto-teramachi",
-      "name": "SURUGA-YA Kyoto Teramachi Store",
-      "category": "shopping",
-      "city": "Kyoto",
-      "part": "part2",
-      "links": {},
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-05"
-      ]
-    },
-    {
-      "id": "menya-inoichi",
-      "name": "Men-ya Inoichi",
-      "category": "food",
-      "city": "Kyoto",
-      "part": "part2",
-      "links": {},
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-05"
-      ]
-    },
-    {
-      "id": "cafe-roji-usagi",
-      "name": "Cafe Roji-Usagi",
-      "category": "food",
-      "city": "Kyoto",
-      "part": "part2",
-      "links": {},
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-06"
       ]
     },
     {
@@ -1246,19 +1614,7 @@
       "links": {},
       "usageCount": 1,
       "itineraryDates": [
-        "2026-12-06"
-      ]
-    },
-    {
-      "id": "nuunu-kyoto",
-      "name": "Nuunu Kyoto",
-      "category": "shopping",
-      "city": "Kyoto",
-      "part": "part2",
-      "links": {},
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-06"
+        "2026-12-05"
       ]
     },
     {
@@ -1270,7 +1626,7 @@
       "links": {},
       "usageCount": 1,
       "itineraryDates": [
-        "2026-12-06"
+        "2026-12-05"
       ]
     },
     {
@@ -1282,7 +1638,7 @@
       "links": {},
       "usageCount": 1,
       "itineraryDates": [
-        "2026-12-06"
+        "2026-12-05"
       ]
     },
     {
@@ -1294,7 +1650,7 @@
       "links": {},
       "usageCount": 1,
       "itineraryDates": [
-        "2026-12-06"
+        "2026-12-05"
       ]
     },
     {
@@ -1317,9 +1673,8 @@
       "part": "part2",
       "links": {},
       "priceJPY": 3300,
-      "usageCount": 2,
+      "usageCount": 1,
       "itineraryDates": [
-        "2026-12-06",
         "2026-12-07"
       ],
       "location": {
@@ -1331,25 +1686,13 @@
       }
     },
     {
-      "id": "gigo-kawaramachi-opa",
-      "name": "Gigo — Kawaramachi OPA",
-      "category": "shopping",
-      "city": "Kyoto",
-      "part": "part2",
-      "links": {},
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-06"
-      ]
-    },
-    {
       "id": "andot-kyoto",
       "name": "andot Kyoto kimono rental",
       "category": "experience",
       "city": "Kyoto",
       "part": "part2",
       "links": {},
-      "usageCount": 1,
+      "usageCount": 2,
       "itineraryDates": [
         "2026-12-07"
       ]
@@ -1391,38 +1734,15 @@
       ]
     },
     {
-      "id": "kasokeki",
-      "name": "KASOKEKI",
-      "category": "shopping",
-      "city": "Kyoto",
-      "part": "part2",
-      "links": {},
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-07"
-      ]
-    },
-    {
       "id": "gu-mina-kyoto",
       "name": "GU Mina-Kyoto",
       "category": "shopping",
       "city": "Kyoto",
       "part": "part2",
       "links": {},
-      "usageCount": 1,
+      "usageCount": 2,
       "itineraryDates": [
-        "2026-12-07"
-      ]
-    },
-    {
-      "id": "editmode",
-      "name": "EDITMODE",
-      "category": "shopping",
-      "city": "Kyoto",
-      "part": "part2",
-      "links": {},
-      "usageCount": 1,
-      "itineraryDates": [
+        "2026-12-05",
         "2026-12-07"
       ]
     },
@@ -1484,7 +1804,7 @@
       "links": {},
       "usageCount": 1,
       "itineraryDates": [
-        "2026-12-08"
+        "2026-12-17"
       ]
     },
     {
@@ -1496,20 +1816,7 @@
       "links": {},
       "usageCount": 1,
       "itineraryDates": [
-        "2026-12-08"
-      ]
-    },
-    {
-      "id": "yakiniku-hanamichi",
-      "name": "Yakiniku Hanamichi",
-      "category": "food",
-      "city": "Osaka",
-      "part": "part2",
-      "links": {},
-      "priceJPY": 7260,
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-08"
+        "2026-12-10"
       ]
     },
     {
@@ -1546,19 +1853,6 @@
       ]
     },
     {
-      "id": "okonomiyaki-houzenji-sanpei",
-      "name": "Okonomiyaki Houzenji Sanpei",
-      "category": "food",
-      "city": "Osaka",
-      "part": "part2",
-      "links": {},
-      "priceJPY": 2000,
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-09"
-      ]
-    },
-    {
       "id": "mugen-ramen",
       "name": "Mugen Ramen",
       "category": "food",
@@ -1568,39 +1862,13 @@
       "priceJPY": 2680,
       "usageCount": 1,
       "itineraryDates": [
-        "2026-12-09"
+        "2026-12-08"
       ]
     },
     {
       "id": "kuromon-market",
       "name": "Kuromon Market",
       "category": "attraction",
-      "city": "Osaka",
-      "part": "part2",
-      "links": {},
-      "usageCount": 3,
-      "itineraryDates": [
-        "2026-12-10",
-        "2026-12-11",
-        "2026-12-12"
-      ]
-    },
-    {
-      "id": "ourlog-coffee-honmachi",
-      "name": "Ourlog Coffee Honmachi",
-      "category": "food",
-      "city": "Osaka",
-      "part": "part2",
-      "links": {},
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-10"
-      ]
-    },
-    {
-      "id": "nipponbashi-denden-town",
-      "name": "Nipponbashi Denden Town",
-      "category": "shopping",
       "city": "Osaka",
       "part": "part2",
       "links": {},
@@ -1716,92 +1984,7 @@
       "links": {},
       "usageCount": 1,
       "itineraryDates": [
-        "2026-12-11"
-      ]
-    },
-    {
-      "id": "marmot-village",
-      "name": "Marmot Village",
-      "category": "shopping",
-      "city": "Osaka",
-      "part": "part2",
-      "links": {},
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-11"
-      ]
-    },
-    {
-      "id": "u-arts",
-      "name": "U-ARTS",
-      "category": "shopping",
-      "city": "Osaka",
-      "part": "part2",
-      "links": {},
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-11"
-      ]
-    },
-    {
-      "id": "tsukitoh",
-      "name": "月盗",
-      "category": "shopping",
-      "city": "Osaka",
-      "part": "part2",
-      "links": {},
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-11"
-      ]
-    },
-    {
-      "id": "marmot-cafe",
-      "name": "マーモットカフェ マーモット村大阪",
-      "category": "food",
-      "city": "Osaka",
-      "part": "part2",
-      "links": {},
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-11"
-      ]
-    },
-    {
-      "id": "dogyan",
-      "name": "Dogyan",
-      "category": "food",
-      "city": "Osaka",
-      "part": "part2",
-      "links": {},
-      "priceJPY": 1000,
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-11"
-      ]
-    },
-    {
-      "id": "kuromonmaru",
-      "name": "#kuromonmaru",
-      "category": "shopping",
-      "city": "Osaka",
-      "part": "part2",
-      "links": {},
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-12"
-      ]
-    },
-    {
-      "id": "capcomix-abeno-hoop",
-      "name": "CAPCOMIX Abeno Hoop",
-      "category": "shopping",
-      "city": "Osaka",
-      "part": "part2",
-      "links": {},
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-12"
+        "2026-12-08"
       ]
     },
     {
@@ -1813,19 +1996,7 @@
       "links": {},
       "usageCount": 1,
       "itineraryDates": [
-        "2026-12-12"
-      ]
-    },
-    {
-      "id": "sekai-no-yamachan",
-      "name": "Sekai no Yamachan Sennichimae",
-      "category": "food",
-      "city": "Osaka",
-      "part": "part2",
-      "links": {},
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-12"
+        "2026-12-09"
       ]
     },
     {
@@ -1842,56 +2013,6 @@
       ]
     },
     {
-      "id": "tonkatsu-new-babe",
-      "name": "Tonkatsu New Babe Namba",
-      "category": "food",
-      "city": "Osaka",
-      "part": "part2",
-      "links": {},
-      "priceJPY": 3500,
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-13"
-      ]
-    },
-    {
-      "id": "nerd-room",
-      "name": "NERD ROOM",
-      "category": "shopping",
-      "city": "Osaka",
-      "part": "part2",
-      "links": {},
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-13"
-      ]
-    },
-    {
-      "id": "tokito",
-      "name": "と木と (tokito)",
-      "category": "food",
-      "city": "Osaka",
-      "part": "part2",
-      "links": {},
-      "priceJPY": 1800,
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-13"
-      ]
-    },
-    {
-      "id": "sumiyaki-unafuji-umeda",
-      "name": "Sumiyaki Unafuji Osaka Umeda Store",
-      "category": "food",
-      "city": "Osaka",
-      "part": "part2",
-      "links": {},
-      "usageCount": 1,
-      "itineraryDates": [
-        "2026-12-13"
-      ]
-    },
-    {
       "id": "kiddy-land-umeda",
       "name": "Kiddy Land Osaka Umeda",
       "category": "shopping",
@@ -1900,7 +2021,7 @@
       "links": {},
       "usageCount": 1,
       "itineraryDates": [
-        "2026-12-13"
+        "2026-12-16"
       ]
     },
     {
@@ -1912,15 +2033,688 @@
       "links": {},
       "usageCount": 1,
       "itineraryDates": [
-        "2026-12-13"
+        "2026-12-16"
       ]
     },
     {
-      "id": "honeys-namba-walk",
-      "name": "HONEYS Namba Walk Store",
+      "id": "nishiki-tenmangu",
+      "name": "Nishiki Tenmangu Shrine",
+      "category": "attraction",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-05"
+      ]
+    },
+    {
+      "id": "animate-kyoto",
+      "name": "Animate Kyoto",
+      "category": "shopping",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-05"
+      ]
+    },
+    {
+      "id": "chiikawa-baby-castella",
+      "name": "ちいかわベビーカステラ 京都錦店",
+      "category": "food",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-05"
+      ]
+    },
+    {
+      "id": "kyoto-loft",
+      "name": "Kyoto LOFT",
+      "category": "shopping",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-05"
+      ]
+    },
+    {
+      "id": "sushi-sakaba-yoiyoi",
+      "name": "Sushi sakaba yoiyoi",
+      "category": "food",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-05"
+      ]
+    },
+    {
+      "id": "kyoto-ip-shoten",
+      "name": "京都 IP書店",
+      "category": "shopping",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-05"
+      ]
+    },
+    {
+      "id": "tentan",
+      "name": "天旦 | TENTAN",
+      "category": "food",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-06"
+      ]
+    },
+    {
+      "id": "hirakata-koen-station",
+      "name": "Hirakata-koen Station",
+      "category": "transit",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-06"
+      ]
+    },
+    {
+      "id": "kyocera-museum",
+      "name": "Kyoto City KYOCERA Museum of Art",
+      "category": "attraction",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-06"
+      ]
+    },
+    {
+      "id": "ichiban-kuji-aeon-kyoto",
+      "name": "一番くじ公式ショップ イオンモールKYOTO店",
+      "category": "shopping",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-06"
+      ]
+    },
+    {
+      "id": "seven-eleven-donguribashi",
+      "name": "7-Eleven Kyoto-Higashiyama-Donguribashi-mae",
+      "category": "food",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-06"
+      ]
+    },
+    {
+      "id": "flow-nozy-coffee",
+      "name": "flow by nozy coffee",
+      "category": "food",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-06"
+      ]
+    },
+    {
+      "id": "shorenin",
+      "name": "Shōrenin Temple",
+      "category": "attraction",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-06"
+      ]
+    },
+    {
+      "id": "kiyomizu-table",
+      "name": "Kiyomizu Table",
+      "category": "food",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-07"
+      ]
+    },
+    {
+      "id": "yamato-teramachi",
+      "name": "Yamato Transport Kyoto Teramachi Center",
+      "category": "transit",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-07"
+      ]
+    },
+    {
+      "id": "geshary-coffee",
+      "name": "GESHARY COFFEE 洛",
+      "category": "food",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-07"
+      ]
+    },
+    {
+      "id": "kenninji",
+      "name": "Kenninji Temple",
+      "category": "attraction",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-07"
+      ]
+    },
+    {
+      "id": "ogura-station",
+      "name": "Ogura Station",
+      "category": "transit",
+      "city": "Uji",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-07"
+      ]
+    },
+    {
+      "id": "marurin-yoshida-tea",
+      "name": "丸利吉田銘茶園 ニンテンドーミュージアム前店",
+      "category": "food",
+      "city": "Uji",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-07"
+      ]
+    },
+    {
+      "id": "yakiniku-hiro-kiyamachi",
+      "name": "Yakiniku HIRO Shijo-kiyamachi",
+      "category": "food",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-07"
+      ]
+    },
+    {
+      "id": "ramen-taishi",
+      "name": "Ramen Taishi",
+      "category": "food",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-07"
+      ]
+    },
+    {
+      "id": "new-babe-kyoto",
+      "name": "New Babe Kyoto",
+      "category": "food",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "id": "shiden-cafe",
+      "name": "Shiden Cafe (tram car #505)",
+      "category": "food",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "id": "mister-donut-kyoto-station",
+      "name": "Mister Donut JR Kyoto Station",
+      "category": "food",
+      "city": "Kyoto",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "id": "umeda-station",
+      "name": "Umeda Station",
+      "category": "transit",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "id": "daimaru-museum-umeda",
+      "name": "Daimaru Museum Umeda",
+      "category": "attraction",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "id": "kamon-hotel-namba",
+      "name": "KAMON HOTEL Namba",
+      "category": "hotel",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 5,
+      "itineraryDates": [
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12"
+      ]
+    },
+    {
+      "id": "namba-parks",
+      "name": "Namba Parks",
+      "category": "entertainment",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "id": "sakae-sushi",
+      "name": "Sakae Sushi",
+      "category": "food",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-09"
+      ]
+    },
+    {
+      "id": "tsutaya-ebisubashi",
+      "name": "Tsutaya Ebisubashi",
       "category": "shopping",
       "city": "Osaka",
       "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-09"
+      ]
+    },
+    {
+      "id": "cosme-namba",
+      "name": "@cosme store",
+      "category": "shopping",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-09"
+      ]
+    },
+    {
+      "id": "bell-plain-lily",
+      "name": "Bell・Plain×Lily",
+      "category": "shopping",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-09"
+      ]
+    },
+    {
+      "id": "fukutaro-honten",
+      "name": "Fukutaro Honten",
+      "category": "food",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-09"
+      ]
+    },
+    {
+      "id": "mitsuki-teppan",
+      "name": "Teppan Okonomiyaki Mitsuki",
+      "category": "food",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-09"
+      ]
+    },
+    {
+      "id": "mitsuki-kuromon",
+      "name": "Okonomiyaki Mitsuki Kuromon Ichiba",
+      "category": "food",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-09"
+      ]
+    },
+    {
+      "id": "pizza-regalo",
+      "name": "La Pizza Napoletana Regalo",
+      "category": "food",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-10"
+      ]
+    },
+    {
+      "id": "gamers-namba",
+      "name": "Gamers Namba",
+      "category": "shopping",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-10"
+      ]
+    },
+    {
+      "id": "animate-nipponbashi",
+      "name": "Animate Osaka Nipponbashi",
+      "category": "shopping",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-10"
+      ]
+    },
+    {
+      "id": "taito-station-nipponbashi",
+      "name": "Taito Station Osaka-Nippombashi",
+      "category": "entertainment",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-10"
+      ]
+    },
+    {
+      "id": "hello-sushi",
+      "name": "Hello Sushi",
+      "category": "food",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-10"
+      ]
+    },
+    {
+      "id": "kintetsu-nara-station",
+      "name": "Kintetsu-Nara Station",
+      "category": "transit",
+      "city": "Nara",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 2,
+      "itineraryDates": [
+        "2026-12-11"
+      ]
+    },
+    {
+      "id": "mount-wakakusa",
+      "name": "Mount Wakakusa",
+      "category": "attraction",
+      "city": "Nara",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-11"
+      ]
+    },
+    {
+      "id": "mizuya-chaya",
+      "name": "Mizuya Chaya",
+      "category": "food",
+      "city": "Nara",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-11"
+      ]
+    },
+    {
+      "id": "kasuga-taisha",
+      "name": "Kasugataisha Shrine",
+      "category": "attraction",
+      "city": "Nara",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-11"
+      ]
+    },
+    {
+      "id": "nakatanidou",
+      "name": "Nakatanidou",
+      "category": "food",
+      "city": "Nara",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-11"
+      ]
+    },
+    {
+      "id": "ukimido",
+      "name": "Ukimido Pavilion",
+      "category": "attraction",
+      "city": "Nara",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-11"
+      ]
+    },
+    {
+      "id": "nandaimon",
+      "name": "Nandaimon Gate",
+      "category": "attraction",
+      "city": "Nara",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-11"
+      ]
+    },
+    {
+      "id": "en-fleur",
+      "name": "en fleur",
+      "category": "shopping",
+      "city": "Nara",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-11"
+      ]
+    },
+    {
+      "id": "number-kuma",
+      "name": "Number Kuma",
+      "category": "food",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-12"
+      ]
+    },
+    {
+      "id": "kinoshita-building",
+      "name": "木下ビル",
+      "category": "hotel",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 6,
+      "itineraryDates": [
+        "2026-12-12",
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "id": "mandarake-grand-chaos",
+      "name": "Mandarake Grand Chaos",
+      "category": "shopping",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-12"
+      ]
+    },
+    {
+      "id": "ebisucho-station",
+      "name": "Ebisucho Station",
+      "category": "transit",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
       "links": {},
       "usageCount": 1,
       "itineraryDates": [
@@ -1928,11 +2722,12 @@
       ]
     },
     {
-      "id": "nikusakana-umeda",
-      "name": "Yakiniku and seafood Nikusakana Umeda Higashidori",
-      "category": "food",
-      "city": "Osaka",
+      "id": "sannomiya-station",
+      "name": "Sannomiya Station",
+      "category": "transit",
+      "city": "Kobe",
       "part": "part2",
+      "source": "wanderlog",
       "links": {},
       "usageCount": 1,
       "itineraryDates": [
@@ -1940,16 +2735,432 @@
       ]
     },
     {
-      "id": "shinsaibashi-maruhana",
-      "name": "Japanese Buffet Dining Shinsaibashi Maruhana",
-      "category": "food",
-      "city": "Osaka",
+      "id": "kitano-glass",
+      "name": "Kitano Glass Store",
+      "category": "shopping",
+      "city": "Kobe",
       "part": "part2",
+      "source": "wanderlog",
       "links": {},
-      "priceJPY": 7500,
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "id": "couvenir",
+      "name": "COUVENIR",
+      "category": "shopping",
+      "city": "Kobe",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "id": "beyond-coffee",
+      "name": "Beyond Coffee Roasters",
+      "category": "food",
+      "city": "Kobe",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "id": "ikuta-shrine",
+      "name": "Ikuta Shrine",
+      "category": "attraction",
+      "city": "Kobe",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "id": "tor-road-steak-aoyama",
+      "name": "Tor Road Steak Aoyama",
+      "category": "food",
+      "city": "Kobe",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "id": "sorakuen",
+      "name": "Sorakuen Garden",
+      "category": "attraction",
+      "city": "Kobe",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "id": "nankinmachi",
+      "name": "Nankinmachi",
+      "category": "attraction",
+      "city": "Kobe",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "id": "yunyun",
+      "name": "Yunyun",
+      "category": "food",
+      "city": "Kobe",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "id": "meriken-park",
+      "name": "Meriken Park",
+      "category": "attraction",
+      "city": "Kobe",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "id": "atoa",
+      "name": "átoa aquarium",
+      "category": "attraction",
+      "city": "Kobe",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "id": "kobe-port-tower",
+      "name": "Kobe Port Tower",
+      "category": "attraction",
+      "city": "Kobe",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "id": "yuzuya-cafe",
+      "name": "Franc et élégant YUZUYA CAFE",
+      "category": "food",
+      "city": "Minoh",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
       "usageCount": 1,
       "itineraryDates": [
         "2026-12-14"
+      ]
+    },
+    {
+      "id": "minoh-pottery",
+      "name": "箕面焼窯元",
+      "category": "shopping",
+      "city": "Minoh",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-14"
+      ]
+    },
+    {
+      "id": "saikoji",
+      "name": "Shotengu Saikoji",
+      "category": "attraction",
+      "city": "Minoh",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-14"
+      ]
+    },
+    {
+      "id": "minoh-insectarium",
+      "name": "Minoh Park Insectarium",
+      "category": "attraction",
+      "city": "Minoh",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-14"
+      ]
+    },
+    {
+      "id": "mori-no-ie",
+      "name": "ぶぁるとはいむ (森の家)",
+      "category": "attraction",
+      "city": "Minoh",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-14"
+      ]
+    },
+    {
+      "id": "ochiaidani",
+      "name": "落合谷",
+      "category": "attraction",
+      "city": "Minoh",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-14"
+      ]
+    },
+    {
+      "id": "hototogisu-annex",
+      "name": "Kajikasō Annex Hototogisu",
+      "category": "attraction",
+      "city": "Minoh",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-14"
+      ]
+    },
+    {
+      "id": "minoh-falls",
+      "name": "Minoh Falls",
+      "category": "attraction",
+      "city": "Minoh",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-14"
+      ]
+    },
+    {
+      "id": "shitennoji-hayauchi",
+      "name": "Shitennoji Hayauchi",
+      "category": "food",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-15"
+      ]
+    },
+    {
+      "id": "highway-bus-terminal-umeda",
+      "name": "高速ターミナル梅田店",
+      "category": "transit",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-15"
+      ]
+    },
+    {
+      "id": "cosme-osaka",
+      "name": "@cosme OSAKA",
+      "category": "shopping",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-16"
+      ]
+    },
+    {
+      "id": "yakiniku-desse",
+      "name": "Kuroge Wagyu & Hormone Yakiniku Desse",
+      "category": "food",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-16"
+      ]
+    },
+    {
+      "id": "lucua-osaka",
+      "name": "LUCUA Osaka",
+      "category": "shopping",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-16"
+      ]
+    },
+    {
+      "id": "ichiban-kuji-shinsaibashi",
+      "name": "一番くじ公式ショップ 心斎橋PARCO店",
+      "category": "shopping",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "id": "nuunu-osaka",
+      "name": "nuunu osaka",
+      "category": "shopping",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "id": "miyatamenji-kaettekita",
+      "name": "Kaettekita Miyatamenji",
+      "category": "food",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "id": "eorzea-cafe",
+      "name": "FINAL FANTASY EORZEA CAFE Osaka",
+      "category": "food",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "id": "miyatamenji-higashishinsaibashi",
+      "name": "宮田麺児 (Higashishinsaibashi)",
+      "category": "food",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "id": "mokphoto",
+      "name": "MokPhoto Selfie Studio",
+      "category": "entertainment",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "id": "yurari",
+      "name": "Yurari",
+      "category": "food",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-18"
+      ]
+    },
+    {
+      "id": "itto-higashishinsaibashi",
+      "name": "Itamae-Yakiniku Itto Higashishinsaibashi",
+      "category": "food",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-18"
+      ]
+    },
+    {
+      "id": "mega-donki-shinsekai",
+      "name": "MEGA Don Quijote Shinsekai",
+      "category": "shopping",
+      "city": "Osaka",
+      "part": "part2",
+      "source": "wanderlog",
+      "links": {},
+      "usageCount": 1,
+      "itineraryDates": [
+        "2026-12-18"
       ]
     }
   ],

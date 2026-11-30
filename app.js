@@ -236,7 +236,7 @@ function renderToday() {
         <div class="dashboard-card"><span class="kicker">TRIP</span><strong>Nov 30 → Dec 19</strong><span class="muted">Kyoto + Osaka</span></div>
         <div class="dashboard-card"><span class="kicker">TRAVELERS</span><strong>${travelerLabel()}</strong><span class="muted">Use the itinerary lens to change the view.</span></div>
         <div class="dashboard-card"><span class="kicker">NEXT TRANSITION</span><strong>Dec 12 · The Navis depart</strong><span class="muted">Carlos + Isay return to Manila; Georgia, Raph + Arth continue.</span></div>
-        <div class="dashboard-card"><span class="kicker">OPEN DAYS</span><strong>${allDays().filter(d => d.status === "open").length}</strong><span class="muted">Dec 15–19 remain intentionally unplanned.</span></div>
+        <div class="dashboard-card"><span class="kicker">OPEN DAYS</span><strong>${allDays().filter(d => d.status === "open").length}</strong><span class="muted">Dates with no recorded plans.</span></div>
       </div>
     </section>
 
@@ -694,12 +694,12 @@ function renderTools(){
   ];
   const prep = [
     ["Review flights","Confirm arrival/departure times and airport details"],
-    ["Review lodging","Confirm the three lodging stages and check-in/check-out details"],
+    ["Review lodging","Confirm the four lodging stages and check-in/check-out details"],
     ["Check timed tickets","Especially Universal Studios Japan, Nintendo Museum and other date-dependent admissions"],
     ["Check reservations","Review restaurant booking notes already present in the itinerary"],
     ["Download essentials","Keep itinerary, accommodation details and important confirmations available offline"],
     ["Check weather","Recheck Kyoto/Osaka weather shortly before each travel day"],
-    ["Review open days","Dec 15–19 are intentionally unplanned in the supplied itinerary"],
+    ["Review rest days","Check the Dec 12, 15 and 17 rest-day plans"],
     ["Final money check","Carry enough JPY/payment access for meals, transit and shopping"]
   ];
   const checked = key => { try { return JSON.parse(localStorage.getItem(key)||"[]"); } catch { return []; } };
@@ -708,7 +708,8 @@ function renderTools(){
   const lodging = [
     ["Nov 30–Dec 5","KOKO HOTEL Osaka Shinsekai","Osaka","Check-in Nov 30"],
     ["Dec 5–Dec 8","55 Yumiyachō","Kyoto","Check-in listed at 3:00 PM"],
-    ["Dec 8–Dec 13","MACHIYA HOTEL","Osaka","Check-in Dec 8 · check-out Dec 13"]
+    ["Dec 8–Dec 12","KAMON HOTEL Namba","Osaka","Check-in Dec 8 · check-out Dec 12"],
+    ["Dec 12–Dec 19","木下ビル","Osaka","Check-in Dec 12 · check-out Dec 19"]
   ];
   return `
     <section class="hero">
@@ -721,7 +722,7 @@ function renderTools(){
       <div class="card tool-panel"><div class="section-head"><div><div class="kicker">PACKING</div><h2>Pack once, travel lighter</h2></div><span class="tag" id="packingProgress">${packingChecked.length}/${packing.length}</span></div><div class="tool-check-list">${checkList(packing,packingKey,packingChecked)}</div><button class="btn secondary tool-reset" data-reset-key="${packingKey}">RESET LIST</button></div>
       <div class="card tool-panel"><div class="section-head"><div><div class="kicker">PRE-TRIP</div><h2>Before departure</h2></div><span class="tag" id="prepProgress">${prepChecked.length}/${prep.length}</span></div><div class="tool-check-list">${checkList(prep,prepKey,prepChecked)}</div><button class="btn secondary tool-reset" data-reset-key="${prepKey}">RESET LIST</button></div>
     </section>
-    <section class="section-head"><div><div class="kicker">LODGING</div><h2>Your accommodation stages</h2></div><span class="tag">3 BASES</span></div>
+    <section class="section-head"><div><div class="kicker">LODGING</div><h2>Your accommodation stages</h2></div><span class="tag">4 BASES</span></div>
     <div class="grid grid-3">${lodging.map(x=>`<article class="card tool-lodging"><span class="tag">${x[0]}</span><h3>${escapeHtml(x[1])}</h3><p class="muted">${escapeHtml(x[2])}</p><small>${escapeHtml(x[3])}</small></article>`).join('')}</div>
     <section class="card"><div class="section-head"><div><div class="kicker">THE NAVIS FLIGHTS</div><h2>Confirmed flights</h2></div><span class="tag">2 FLIGHTS</span></div>
       <div class="flight-tools-grid">
@@ -732,12 +733,12 @@ function renderTools(){
     </section>
     <section class="card"><div class="section-head"><div><div class="kicker">RESERVATIONS & TICKETS</div><h2>Things worth confirming</h2></div></div>
       <div class="tool-callouts">
-        <div class="notice"><strong>Booked in the itinerary:</strong> andot Kyoto kimono rental — Dec 7, 10:00 AM–4:30 PM.</div>
-        <div class="notice"><strong>Reservation note:</strong> Japanese Buffet Dining Shinsaibashi Maruhana — Dec 14 lunch; the itinerary says to consider booking ahead.</div>
+        <div class="notice"><strong>Booked in the itinerary:</strong> Sushi sakaba yoiyoi (Dec 5, 7 PM), TENTAN (Dec 6, 7:30 AM), KYOCERA Museum (Dec 6), andot kimono (Dec 7), New Babe Kyoto (Dec 8, 11 AM), Mount Wakakusa (Dec 11), Tor Road Steak Aoyama (Dec 13, 1:30 PM).</div>
+        <div class="notice"><strong>Reservation note:</strong> La Pizza Napoletana Regalo (Dec 10): go early and reserve. Fukutaro Honten (Dec 9): walk-in waitlist.</div>
         <div class="notice"><strong>Date-dependent:</strong> Universal Studios Japan and Nintendo Museum pricing/admission should be checked against the current ticket/booking information before travel.</div>
       </div>
     </section>
-    <section class="card"><div class="section-head"><div><div class="kicker">TRIP FACTS</div><h2>Quick reference</h2></div></div><div class="stats tool-facts"><div class="stat"><strong>Nov 30</strong><span>PART 1 START</span></div><div class="stat"><strong>Dec 5</strong><span>KYOTO BASE TRANSITION</span></div><div class="stat"><strong>Dec 8</strong><span>OSAKA BASE TRANSITION</span></div><div class="stat"><strong>Dec 15–19</strong><span>OPEN / UNPLANNED</span></div></div><p class="muted">The app deliberately does not create plans for Dec 15–19. Add them through the itinerary update workflow when you have confirmed plans.</p></section>
+    <section class="card"><div class="section-head"><div><div class="kicker">TRIP FACTS</div><h2>Quick reference</h2></div></div><div class="stats tool-facts"><div class="stat"><strong>Nov 30</strong><span>PART 1 START</span></div><div class="stat"><strong>Dec 5</strong><span>KYOTO BASE TRANSITION</span></div><div class="stat"><strong>Dec 8</strong><span>OSAKA BASE TRANSITION</span></div><div class="stat"><strong>Dec 12</strong><span>FINAL BASE TRANSITION</span></div></div><p class="muted">Add changes through the itinerary update workflow.</p></section>
   </div>`;
 }
 
