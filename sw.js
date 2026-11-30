@@ -1,4 +1,5 @@
-const CACHE_NAME = 'kansai-adventure-r4-p2';
+const CACHE_PREFIX = 'kansai-adventure-';
+const CACHE_NAME = CACHE_PREFIX + 'r5-design-facts-2026-11-30';
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -12,6 +13,8 @@ const APP_SHELL = [
   "./data/food-index.js",
   "./data/budget-index.js",
   "./data/encyclopedia-index.js",
+  "./data/place-facts.js",
+  "./data/place-facts.json",
   "./data/trip.json",
   "./data/trip-meta.js",
   "./data/place-index.json",
@@ -39,7 +42,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
       .then(() => self.clients.matchAll())
       .then(clients => clients.forEach(client => client.postMessage({ type: "KansaiAdventureOfflineReady" })))

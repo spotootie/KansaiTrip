@@ -1,6 +1,6 @@
 export const tripMeta = {
   schemaVersion: "1.0",
-  appDataVersion: "r4-p1",
+  appDataVersion: "r5",
   tripId: "kansai-adventure-2026",
   lastUpdated: "2026-11-30",
   lastUpdateLabel: "Wanderlog update: Dec 5–19",

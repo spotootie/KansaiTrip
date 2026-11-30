@@ -6,6 +6,7 @@ import { locationIndex } from "./data/location-index.js";
 import { foodIndex } from "./data/food-index.js";
 import { budgetIndex } from "./data/budget-index.js";
 import { encyclopediaIndex } from "./data/encyclopedia-index.js";
+import { placeFacts, placeFactsMeta } from "./data/place-facts.js";
 
 const main = document.querySelector("#main");
 const sidebar = document.querySelector("#sidebar");
@@ -103,8 +104,22 @@ function formatDate(date) {
   }).format(new Date(`${date}T12:00:00`));
 }
 
+
+// History helpers: some embedded viewers block pushState/replaceState with a URL.
+// Fall back to an in-memory query string so routing still works there.
+let fallbackSearch = null;
+function curSearch() { return fallbackSearch ?? window.location.search; }
+function safeHistory(method, stateObj, url) {
+  try { window.history[method](stateObj, "", url); fallbackSearch = null; }
+  catch {
+    const u = String(url || "");
+    fallbackSearch = u.includes("?") ? u.slice(u.indexOf("?")).split("#")[0] : "";
+    try { window.history[method](stateObj, ""); } catch {}
+  }
+}
+
 function routeFromUrl() {
-  const params = new URLSearchParams(window.location.search);
+  const params = new URLSearchParams(curSearch());
   return {
     view: params.get("view") || "today",
     date: params.get("date") || null,
@@ -123,13 +138,14 @@ function routeUrl(route) {
   return `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`;
 }
 
-function applyRoute(route, {focus=true} = {}) {
+function applyRoute(route, {focus=true, scroll=0} = {}) {
   state.view = route.view || "today";
   state.selectedDate = route.date || null;
   state.selectedPlace = route.place || null;
   render();
   if (focus) main.focus({preventScroll:true});
-  sidebar.classList.remove("open");
+  window.scrollTo(0, scroll || 0);
+  closeDrawer();
 }
 
 function navigate(view, options = {}) {
@@ -143,14 +159,29 @@ function navigate(view, options = {}) {
   const current = routeFromUrl();
   const same = current.view === route.view && current.date === route.date && current.place === route.place && current.q === route.q;
   if (!same && options.push !== false) {
-    window.history.pushState(route, "", routeUrl(route));
+    const idx = (window.history.state?.idx || 0) + 1;
+    try { sessionStorage.setItem("kansai-hist-max", String(idx)); } catch {}
+    safeHistory("pushState", { ...route, idx }, routeUrl(route));
   }
   applyRoute(route);
 }
 
 // Back is browser history, not a second application-level navigation system.
 function goBack() {
-  if (window.history.length > 1) window.history.back();
+  if ((window.history.state?.idx || 0) > 0) window.history.back();
+}
+function goForward() {
+  if (canGoForward()) window.history.forward();
+}
+function histIdx() { return window.history.state?.idx || 0; }
+function canGoForward() {
+  let max = 0; try { max = Number(sessionStorage.getItem("kansai-hist-max") || 0); } catch {}
+  return histIdx() < max;
+}
+function updateHistButtons() {
+  const back = document.querySelector("#backButton"), fwd = document.querySelector("#forwardButton");
+  if (back) back.disabled = histIdx() <= 0;
+  if (fwd) fwd.disabled = !canGoForward();
 }
 
 function stopMarkup(stop) {
@@ -380,7 +411,7 @@ function placeOccurrences(id) {
 
 function renderPlaces() {
   const categories = [...new Set(tripData.places.map(p => p.category))].sort();
-  const selected = new URLSearchParams(location.search).get("place");
+  const selected = new URLSearchParams(curSearch()).get("place");
   if (selected && placeById(selected)) return renderPlaceDetail(selected);
   return `
     <section class="hero">
@@ -397,8 +428,119 @@ function renderPlaces() {
           <h3>${p.name}</h3>
           <p class="muted">${p.city} · ${p.usageCount || 0} itinerary appearance${p.usageCount === 1 ? "" : "s"}</p>
           ${p.priceJPY ? `<span class="tag">¥${p.priceJPY.toLocaleString()}</span>` : ""}
+          ${factBadge(p.id)}
         </button>`).join("")}
     </div>`;
+}
+
+
+// Researched practical facts (data/place-facts.js). Anything a source couldn't confirm is
+// shown as "Not confirmed" with a warning chip — never filled with a generic guess.
+const FACT_FIELDS = [
+  ["hours", "Opening hours"],
+  ["closed", "Closed / closures"],
+  ["admission", "Admission / price"],
+  ["duration", "Recommended visit"],
+  ["best", "Best time to visit"],
+  ["address", "Address"]
+];
+function factHostLabel(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return "source"; }
+}
+// Core facts decide "verified"; visit time and best time are planning tips that few sources publish.
+const CORE_FIELDS = new Set(["hours", "closed", "admission", "address"]);
+function applicableFields(id) {
+  const cat = placeById(id)?.category;
+  if (cat === "hotel" || cat === "transit" || cat === "airport") return FACT_FIELDS.filter(([k]) => k === "hours" || k === "address");
+  return FACT_FIELDS;
+}
+function isGap(f, k) { return (f.unconfirmed || []).includes(k) || !f[k]; }
+function factGaps(id) {
+  const f = placeFacts[id]; if (!f) return null;
+  return applicableFields(id).filter(([k]) => CORE_FIELDS.has(k) && isGap(f, k));
+}
+function tipGaps(id) {
+  const f = placeFacts[id]; if (!f) return [];
+  return applicableFields(id).filter(([k]) => !CORE_FIELDS.has(k) && isGap(f, k));
+}
+function factBadge(id) {
+  const gaps = factGaps(id);
+  if (!gaps) return "";
+  return gaps.length ? `<span class="tag tag-warn">⚠ ${gaps.length} to verify</span>` : `<span class="tag tag-good">✓ Key facts sourced</span>`;
+}
+function renderVerify() {
+  const places = tripData.places.filter(p => placeFacts[p.id]);
+  const rows = places.map(p => ({ p, gaps: factGaps(p.id) })).filter(r => r.gaps.length);
+  const fieldCounts = FACT_FIELDS.filter(([k]) => CORE_FIELDS.has(k)).map(([k, label]) => [label, rows.filter(r => r.gaps.some(([g]) => g === k)).length]);
+  const tipsSourced = places.filter(p => applicableFields(p.id).some(([k]) => !CORE_FIELDS.has(k)) && !tipGaps(p.id).length).length;
+  const unresearched = tripData.places.filter(p => !placeFacts[p.id]);
+  const byCity = {};
+  rows.forEach(r => (byCity[r.p.city] ||= []).push(r));
+  return `
+    <section class="hero">
+      <div class="kicker">FACT CHECK</div>
+      <div class="hero-title-row"><div><h1>What still needs verifying</h1></div><div class="hero-emblem" aria-hidden="true">🔎</div></div><div class="pixel-divider"></div>
+      <p class="muted">Hours, closures, admission and addresses were researched on ${escapeHtml(placeFactsMeta.checked)} from the sources listed on each place. Anything below couldn't be confirmed from a source, or sources disagreed — check it before relying on it. Visit time and best time are shown as tips when a source states them; few sources do, so gaps there aren't counted.</p>
+      <div class="stats">
+        <div class="stat"><strong>${places.length - rows.length}</strong><span>Key facts sourced</span></div>
+        <div class="stat"><strong>${rows.length}</strong><span>Need a check</span></div>
+        <div class="stat"><strong>${unresearched.length}</strong><span>Not researched</span></div>
+      </div>
+    </section>
+    <section class="card"><div class="kicker">GAPS BY FIELD</div><div class="tag-row" style="margin-top:10px">${fieldCounts.map(([l, n]) => `<span class="tag ${n ? "tag-warn" : "tag-good"}">${l}: ${n}</span>`).join("")}</div>
+      <p class="muted" style="margin-bottom:0">Visit time and best time are sourced for ${tipsSourced} place${tipsSourced === 1 ? "" : "s"}.</p></section>
+    ${Object.entries(byCity).map(([city, list]) => `
+      <div class="section-head"><div><div class="kicker">${escapeHtml(city.toUpperCase())}</div><h2>${list.length} place${list.length === 1 ? "" : "s"}</h2></div></div>
+      <div class="verify-list">${list.map(({ p, gaps }) => `
+        <button class="card verify-row place-card-button" data-place="${p.id}">
+          <span class="verify-name"><strong>${escapeHtml(p.name)}</strong><small class="muted">${escapeHtml(p.category)}${p.itineraryDates?.[0] ? " · " + formatDate(p.itineraryDates[0]) : ""}</small></span>
+          <span class="tag-row">${gaps.map(([, l]) => `<span class="tag tag-warn">${l}</span>`).join("")}</span>
+        </button>`).join("")}</div>`).join("")}
+    ${unresearched.length ? `<section class="card"><div class="kicker">NOT RESEARCHED YET</div><p class="muted">${unresearched.map(p => escapeHtml(p.name)).join(" · ")}</p></section>` : ""}`;
+}
+function practicalSection(p, e, location) {
+  const f = placeFacts[p.id];
+  if (!f) {
+    const practical = e.practical || {};
+    return `<section class="card encyclopedia-section">
+        <div class="section-head"><div><div class="kicker">PRACTICAL INFORMATION</div><h2>Before you go</h2></div></div>
+        <div class="encyclopedia-facts">
+          <div class="encyclopedia-fact"><span>Opening hours</span><strong>${escapeHtml(practical.hours || 'Verify before visit')}</strong></div>
+          <div class="encyclopedia-fact"><span>Admission</span><strong>${escapeHtml(practical.admission || 'Verify before visit')}</strong></div>
+          <div class="encyclopedia-fact"><span>Location</span><strong>${escapeHtml(location.label || `${p.city}, Japan`)}</strong></div>
+        </div>
+        <div class="notice">Not yet researched. Verify hours, admission and conditions before travel.</div>
+      </section>`;
+  }
+  const unconfirmed = new Set(f.unconfirmed || []);
+  const fieldSources = field => (f.sources || []).map((s, i) => ({ ...s, n: i + 1 })).filter(s => (s.fields || []).includes(field));
+  const cell = ([key, baseLabel]) => {
+    let label = baseLabel;
+    const value = f[key];
+    const flagged = unconfirmed.has(key) || value == null || value === "";
+    const tip = !CORE_FIELDS.has(key);
+    if (key === "hours" && p.category === "hotel") label = "Check-in / check-out";
+    if (key === "hours" && (p.category === "transit" || p.category === "airport")) label = "Hours / service";
+    const refs = fieldSources(key).map(s => `<a class="fact-ref" href="${escapeHtml(s.url)}" target="_blank" rel="noopener" title="${escapeHtml(s.title || factHostLabel(s.url))}">[${s.n}]</a>`).join("");
+    const extra = key === "address" && f.addressJa ? `<small class="fact-ja" lang="ja">${escapeHtml(f.addressJa)}</small>` : "";
+    if (tip && flagged && !value) {
+      return `<div class="encyclopedia-fact is-tip"><span>${label}</span><strong class="muted">No source states this</strong><small class="tip-chip">Use your itinerary timing</small></div>`;
+    }
+    return `<div class="encyclopedia-fact${flagged ? " is-unconfirmed" : ""}">
+        <span>${label}${refs ? `<span class="fact-refs">${refs}</span>` : ""}</span>
+        <strong>${value ? escapeHtml(value) : "Not confirmed"}</strong>${extra}
+        ${flagged ? `<small class="unconfirmed-chip">⚠ ${value ? "Unconfirmed — double-check" : "Couldn't confirm from a source"}</small>` : ""}
+      </div>`;
+  };
+  const sources = (f.sources || []).map((s, i) => `<li><span class="src-n">${i + 1}</span><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.title || factHostLabel(s.url))}</a><small>${escapeHtml(factHostLabel(s.url))}${(s.fields || []).length ? " · " + escapeHtml(s.fields.join(", ")) : ""}</small></li>`).join("");
+  const nUnconf = factGaps(p.id).length;
+  return `<section class="card encyclopedia-section">
+      <div class="section-head"><div><div class="kicker">PRACTICAL INFORMATION</div><h2>Before you go</h2></div>
+        <span class="tag ${nUnconf ? "tag-warn" : "tag-good"}">${nUnconf ? `⚠ ${nUnconf} to verify` : "✓ Key facts sourced"}</span></div>
+      <div class="encyclopedia-facts">${FACT_FIELDS.filter(([k]) => applicableFields(p.id).some(([a]) => a === k) || f[k]).map(cell).join("")}</div>
+      ${f.notes ? `<div class="notice"><strong>Research note:</strong> ${escapeHtml(f.notes)}</div>` : ""}
+      ${sources ? `<details class="fact-sources"><summary>Sources (${(f.sources || []).length}) · checked ${escapeHtml(placeFactsMeta.checked)}</summary><ol>${sources}</ol></details>` : `<div class="notice">No sources found for this place. Verify everything on site or in Google Maps.</div>`}
+    </section>`;
 }
 
 function renderPlaceDetail(id) {
@@ -437,18 +579,7 @@ function renderPlaceDetail(id) {
         </div>
       </section>
 
-      <section class="card encyclopedia-section">
-        <div class="section-head"><div><div class="kicker">PRACTICAL INFORMATION</div><h2>Before you go</h2></div></div>
-        <div class="encyclopedia-facts">
-          <div class="encyclopedia-fact"><span>Opening hours</span><strong>${escapeHtml(practical.hours || 'Verify before visit')}</strong></div>
-          <div class="encyclopedia-fact"><span>Admission</span><strong>${escapeHtml(practical.admission || 'Verify before visit')}</strong></div>
-          <div class="encyclopedia-fact"><span>Recommended visit</span><strong>${escapeHtml(practical.duration || 'About 1–2 hours')}</strong></div>
-          <div class="encyclopedia-fact"><span>Location</span><strong>${escapeHtml(location.label || `${p.city}, Japan`)}</strong>${location.verified ? '<small class="verified-chip">✓ location verified</small>' : '<small class="muted">Exact location not yet verified</small>'}</div>
-          <div class="encyclopedia-fact"><span>Best time to visit</span><strong>${escapeHtml(practical.best || 'Follow the itinerary timing')}</strong></div>
-          <div class="encyclopedia-source-status"><span class="${e.verification?.status === 'source-backed' ? 'verified-chip' : 'muted'}">${e.verification?.status === 'source-backed' ? '✓ SOURCE-BACKED' : 'VERIFY BEFORE VISIT'}</span>${e.verification?.verifiedDate ? `<small>Verified ${escapeHtml(e.verification.verifiedDate)}</small>` : '<small>Practical details not yet deeply verified in this pass.</small>'}</div>
-        </div>
-        <div class="notice">${escapeHtml(e.sourceNote || 'Verify hours, admission and conditions before travel. The app does not invent missing facts.')}</div>
-      </section>
+      ${practicalSection(p, e, location)}
 
       <section class="card encyclopedia-section">
         <div class="section-head"><div><div class="kicker">WEB RESOURCES</div><h2>Useful links</h2></div></div>
@@ -754,9 +885,7 @@ function renderSimple(view) {
 }
 
 function render() {
-  const canGoBack = window.history.length > 1;
-  backButton.classList.toggle("visible", canGoBack);
-  backButton.setAttribute("aria-hidden", String(!canGoBack));
+  updateHistButtons();
   document.querySelectorAll(".sidebar .nav-item, .mobile-nav [data-view]").forEach(el => el.classList.toggle("active", el.dataset.view === state.view));
   main.innerHTML =
     state.view === "today" ? renderToday() :
@@ -768,7 +897,8 @@ function render() {
     state.view === "food" ? renderFood() :
     state.view === "budget" ? renderBudget() :
     state.view === "tools" ? renderTools() :
-    state.view === "search" ? renderSearch(new URLSearchParams(location.search).get("q") || "") :
+    state.view === "verify" ? renderVerify() :
+    state.view === "search" ? renderSearch(new URLSearchParams(curSearch()).get("q") || "") :
     renderSimple(state.view);
 
   // Main-area navigation is handled once by the delegated listener below.
@@ -823,8 +953,8 @@ function render() {
   const searchPage = document.querySelector("#searchPageInput");
   searchPage?.addEventListener("input", () => {
     const q = searchPage.value;
-    const params = new URLSearchParams(location.search); params.set("view","search"); if (q) params.set("q",q); else params.delete("q");
-    history.replaceState({view:"search", q}, "", `?${params.toString()}`);
+    const params = new URLSearchParams(curSearch()); params.set("view","search"); if (q) params.set("q",q); else params.delete("q");
+    safeHistory("replaceState", {view:"search", q}, `?${params.toString()}`);
     main.innerHTML = renderSearch(q);
     bindRenderedSearch();
   });
@@ -839,30 +969,92 @@ function bindRenderedSearch() {
   }));
 
   const input = document.querySelector("#searchPageInput");
-  if (input) { input.focus({preventScroll:true}); input.setSelectionRange(input.value.length,input.value.length); input.addEventListener("input", () => { const q=input.value; const params=new URLSearchParams(location.search); params.set("view","search"); if(q) params.set("q",q); else params.delete("q"); history.replaceState({view:"search",q},"",`?${params.toString()}`); main.innerHTML=renderSearch(q); bindRenderedSearch(); }); }
+  if (input) { input.focus({preventScroll:true}); input.setSelectionRange(input.value.length,input.value.length); input.addEventListener("input", () => { const q=input.value; const params=new URLSearchParams(curSearch()); params.set("view","search"); if(q) params.set("q",q); else params.delete("q"); safeHistory("replaceState", {view:"search",q}, `?${params.toString()}`); main.innerHTML=renderSearch(q); bindRenderedSearch(); }); }
 }
 
+document.querySelector("#uiModeDrawer")?.addEventListener("click", () => uiModeToggle?.click());
 uiModeToggle?.addEventListener("click", () => {
   const next = document.documentElement.dataset.uiMode === "modern" ? "pixel" : "modern";
   document.documentElement.dataset.uiMode = next;
   localStorage.setItem("kansai-ui-mode", next);
-  const modern = next === "modern";
-  uiModeToggle.setAttribute("aria-label", modern ? "Switch to 16-bit mode" : "Switch to modern UI");
-  uiModeToggle.setAttribute("title", modern ? "Switch to 16-bit mode" : "Switch to modern UI");
-  uiModeToggle.textContent = modern ? "16" : "M";
+  syncUiModeButton();
+});
+function syncUiModeButton() {
+  const modern = document.documentElement.dataset.uiMode === "modern";
+  if (uiModeToggle) {
+    uiModeToggle.setAttribute("aria-label", modern ? "Switch to 16-bit mode" : "Switch to modern UI");
+    uiModeToggle.setAttribute("title", modern ? "Switch to 16-bit mode" : "Switch to modern UI");
+    uiModeToggle.textContent = modern ? "16" : "M";
+  }
+  const drawerBtn = document.querySelector("#uiModeDrawer span:last-child");
+  if (drawerBtn) drawerBtn.textContent = modern ? "16-bit mode" : "Modern mode";
   document.querySelector(".ui-mode-label")?.replaceChildren(document.createTextNode(modern ? "MODERN UI" : "16-BIT UI"));
-});
+}
+
+// Theme: match device → light → dark (no attribute = match device).
+const THEME_LABEL = { auto: "match device", light: "light", dark: "dark" };
+function currentTheme() { return document.documentElement.getAttribute("data-theme") || "auto"; }
+function applyTheme(mode) {
+  const root = document.documentElement;
+  if (mode === "light" || mode === "dark") { root.setAttribute("data-theme", mode); localStorage.setItem("kansai-theme", mode); }
+  else { root.removeAttribute("data-theme"); localStorage.removeItem("kansai-theme"); }
+  const label = `Color theme: ${THEME_LABEL[mode] || THEME_LABEL.auto}`;
+  themeToggle.setAttribute("aria-label", label); themeToggle.setAttribute("title", label);
+  themeToggle.dataset.mode = mode;
+}
 themeToggle.addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  localStorage.setItem("kansai-theme", next);
+  const order = ["auto", "light", "dark"];
+  applyTheme(order[(order.indexOf(currentTheme()) + 1) % order.length]);
 });
-menuToggle.addEventListener("click", () => sidebar.classList.toggle("open"));
+
+// Text size (root font-size; everything in rem scales with it).
+const textSizeBtn = document.querySelector("#textSizeBtn");
+const textSizePanel = document.querySelector("#textSizePanel");
+function applyTextSize(size) {
+  const v = String(size || "100");
+  document.documentElement.style.fontSize = v === "100" ? "" : `${v}%`;
+  if (v === "100") localStorage.removeItem("kansai-text-size"); else localStorage.setItem("kansai-text-size", v);
+  textSizePanel?.querySelectorAll("[data-size]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.size === v)));
+}
+function toggleTextSizePanel(open) {
+  if (!textSizePanel) return;
+  const show = open ?? textSizePanel.hidden;
+  textSizePanel.hidden = !show;
+  textSizeBtn?.setAttribute("aria-expanded", String(show));
+}
+textSizeBtn?.addEventListener("click", e => { e.stopPropagation(); toggleTextSizePanel(); });
+textSizePanel?.addEventListener("click", e => {
+  const b = e.target.closest("[data-size]"); if (!b) return;
+  applyTextSize(b.dataset.size);
+});
+document.addEventListener("click", e => { if (textSizePanel && !textSizePanel.hidden && !e.target.closest(".text-size-wrap")) toggleTextSizePanel(false); });
+
+// Drawer (below 1100px the sidebar slides in).
+const navBackdrop = document.querySelector("#navBackdrop");
+function openDrawer() { document.body.classList.add("drawer-open"); navBackdrop.hidden = false; menuToggle.setAttribute("aria-expanded", "true"); }
+function closeDrawer() { document.body.classList.remove("drawer-open"); if (navBackdrop) navBackdrop.hidden = true; menuToggle?.setAttribute("aria-expanded", "false"); }
+menuToggle.addEventListener("click", () => document.body.classList.contains("drawer-open") ? closeDrawer() : openDrawer());
+navBackdrop?.addEventListener("click", closeDrawer);
+document.querySelector("#navClose")?.addEventListener("click", closeDrawer);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeDrawer(); toggleTextSizePanel(false); }
+  if (e.altKey && e.key === "ArrowLeft") { e.preventDefault(); goBack(); }
+  if (e.altKey && e.key === "ArrowRight") { e.preventDefault(); goForward(); }
+});
 backButton.addEventListener("click", goBack);
+document.querySelector("#forwardButton")?.addEventListener("click", goForward);
+
+// Remember scroll position per history entry so back/forward restores it.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+let scrollTimer;
+window.addEventListener("scroll", () => {
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(() => { try { history.replaceState({ ...(history.state || {}), scrollY: window.scrollY }, ""); } catch {} }, 120);
+}, { passive: true });
 
 window.addEventListener("popstate", event => {
   const route = { ...routeFromUrl(), ...(event.state || {}) };
-  applyRoute(route);
+  applyRoute(route, { scroll: event.state?.scrollY || 0 });
 });
 
 // Single navigation listener for every current and future [data-view] element.
@@ -913,26 +1105,19 @@ globalSearch?.addEventListener("keydown", e => {
   if (e.key === "Enter") {
     const q = globalSearch.value.trim();
     navigate("search", {place:null});
-    const params = new URLSearchParams(location.search); params.set("view","search"); if(q) params.set("q",q); else params.delete("q");
-    history.replaceState({view:"search",q}, "", `?${params.toString()}`);
+    const params = new URLSearchParams(curSearch()); params.set("view","search"); if(q) params.set("q",q); else params.delete("q");
+    safeHistory("replaceState", {view:"search",q}, `?${params.toString()}`);
     render();
   }
 });
 
-const savedTheme = localStorage.getItem("kansai-theme");
-document.documentElement.dataset.theme = savedTheme || "light";
-const savedUiMode = localStorage.getItem("kansai-ui-mode");
-document.documentElement.dataset.uiMode = savedUiMode || "modern";
-if (uiModeToggle) {
-  const modern = document.documentElement.dataset.uiMode === "modern";
-  uiModeToggle.textContent = modern ? "16" : "M";
-  uiModeToggle.setAttribute("aria-label", modern ? "Switch to 16-bit mode" : "Switch to modern UI");
-  uiModeToggle.setAttribute("title", modern ? "Switch to 16-bit mode" : "Switch to modern UI");
-}
-
-
+applyTheme(localStorage.getItem("kansai-theme") || "auto");
+document.documentElement.dataset.uiMode = localStorage.getItem("kansai-ui-mode") === "pixel" ? "pixel" : "modern";
+syncUiModeButton();
+applyTextSize(localStorage.getItem("kansai-text-size") || "100");
 
 const initialRoute = routeFromUrl();
-window.history.replaceState(initialRoute, "", routeUrl(initialRoute));
+const initialIdx = window.history.state?.idx || 0;
+safeHistory("replaceState", { ...initialRoute, idx: initialIdx, scrollY: window.history.state?.scrollY || 0 }, routeUrl(initialRoute));
 state.routeInitialized = true;
 applyRoute(initialRoute, {focus:false});

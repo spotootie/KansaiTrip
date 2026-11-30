@@ -66,6 +66,20 @@
         "Preserved external links as online-only resources while keeping core trip data local."
       ],
       "source": "Kansai Adventure app implementation"
+    },
+    {
+      "id": "2026-11-30-r5",
+      "date": "2026-11-30",
+      "appVersion": "r5",
+      "summary": "Design refresh to match the isaymotion apps, plus researched practical facts for every place.",
+      "changes": [
+        "Modern UI restyled: dark top/bottom chrome, Figtree/Fraunces type, torii-vermilion palette, real dark mode",
+        "3-state theme (match device / light / dark), text-size control, back + forward buttons (Alt+←/→), slide-in menu below 1100px",
+        "Added data/place-facts.json: hours, closures, admission, visit time, best time and address per place, each tied to sources",
+        "Unconfirmed facts are flagged on each place page and listed on the new Fact check screen",
+        "Service worker cache is now prefix-guarded and renamed so phones pick up the update"
+      ],
+      "source": "Web research 2026-11-30 (sources listed per place)"
     }
   ],
   "updates": [

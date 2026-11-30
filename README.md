@@ -95,3 +95,11 @@ Expanded source-backed practical details for additional itinerary destinations, 
 - Restored shared rendering helpers required by the R2 navigation/runtime foundation.
 - Preserved the R3 Attraction Encyclopedia and practical-information data.
 - Service-worker cache version bumped for the navigation rebuild.
+
+
+## R5 — Design refresh + researched place facts (Nov 30, 2026)
+- Modern UI now matches the isaymotion app family: dark chrome top bar and bottom tab bar, Figtree/Fraunces type, torii-vermilion palette, a true dark mode.
+- Top bar order: ☰ menu, back, forward, brand, search, text size (Aa), theme (match device → light → dark), 16-bit toggle (in the menu on phones).
+- `data/place-facts.json` (+ generated `data/place-facts.js`) holds hours, closures, admission, recommended visit time, best time and address for each place, with the sources behind each field.
+- Fields a source could not confirm are shown as **Not confirmed / Unconfirmed** — never filled with a guess. The **Fact check** screen lists every gap by city.
+- To correct a fact: edit `data/place-facts.json`, then regenerate the module with `node scripts/build-place-facts.mjs`.

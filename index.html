@@ -1,69 +1,132 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ui-mode="modern">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f7fb">
-  <meta name="description" content="Kansai Adventure — Kyoto × Osaka modern travel companion with an optional 16-bit mode.">
+  <meta name="theme-color" content="#6E2C1C" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#20110E" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Kansai Adventure — Kyoto × Osaka travel companion with an optional 16-bit mode.">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kansai">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <title>Kansai Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply saved theme, UI mode and text size before first paint (no flash).
+    (function () {
+      var d = document.documentElement;
+      try {
+        var t = localStorage.getItem("kansai-theme");
+        if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+        var m = localStorage.getItem("kansai-ui-mode");
+        d.setAttribute("data-ui-mode", m === "pixel" ? "pixel" : "modern");
+        var s = localStorage.getItem("kansai-text-size");
+        if (s && s !== "100") d.style.fontSize = s + "%";
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <div id="app" class="app-shell">
     <header class="topbar">
       <div class="topbar-left">
-        <button class="back-button" id="backButton" aria-label="Go back" title="Go back">← <span>BACK</span></button>
-        <button class="brand" data-view="today" aria-label="Go to Today's Adventure">
-        <img class="brand-mark-image" src="assets/kansai-adventure-home.jpg" alt="Kansai Adventure" width="34" height="34">
-        <span>
-          <strong>KANSAI</strong>
-          <small>ADVENTURE</small>
-        </span>
+        <button class="icon-button menu-btn" id="menuToggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false" title="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="histnav" role="group" aria-label="Page history">
+          <button class="hist-btn back-button" id="backButton" type="button" aria-label="Back" title="Back (Alt+Left)" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="hist-btn" id="forwardButton" type="button" aria-label="Forward" title="Forward (Alt+Right)" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <button class="brand" data-view="today" type="button" aria-label="Kansai Adventure, home">
+          <img class="brand-mark-image" src="assets/kansai-adventure-home.jpg" alt="" width="34" height="34">
+          <span class="brand-name">
+            <strong>Kansai Adventure</strong>
+            <small>Kyoto · Osaka · Nara · Kobe</small>
+          </span>
         </button>
       </div>
-      <div class="topbar-search"><input id="globalSearch" type="search" placeholder="Search the trip…" aria-label="Search the trip"></div>
+      <div class="topbar-search" role="search">
+        <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <input id="globalSearch" type="search" placeholder="Search places, days, food…" aria-label="Search the trip" enterkeyhint="search">
+      </div>
       <div class="topbar-actions">
-        <button class="icon-button mode-button" id="uiModeToggle" aria-label="Switch to 16-bit mode" title="Switch to 16-bit mode">16</button>
-        <button class="icon-button" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
-        <button class="icon-button" id="menuToggle" aria-label="Open navigation">☰</button>
+        <button class="icon-button search-btn" id="searchButton" type="button" aria-label="Search" title="Search" data-view="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="text-size-wrap">
+          <button class="icon-button text-size-btn" id="textSizeBtn" type="button" aria-label="Text size" aria-expanded="false" aria-controls="textSizePanel" title="Text size"><span aria-hidden="true">A<small>A</small></span></button>
+          <div class="text-size-panel" id="textSizePanel" role="group" aria-label="Text size" hidden>
+            <div class="text-size-title">Text size</div>
+            <div class="seg">
+              <button type="button" data-size="90">Small</button>
+              <button type="button" data-size="100">Default</button>
+              <button type="button" data-size="112.5">Large</button>
+              <button type="button" data-size="125">Larger</button>
+            </div>
+          </div>
+        </div>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Color theme: match device" title="Color theme: match device">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-button mode-button" id="uiModeToggle" type="button" aria-label="Switch to 16-bit mode" title="Switch to 16-bit mode">16</button>
       </div>
     </header>
 
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Main menu">
+      <div class="sidenav-head">
+        <span class="sidenav-title">Menu</span>
+        <button class="icon-button sidenav-close" id="navClose" type="button" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
       <nav>
-        <button class="nav-item active" data-view="today">🏠 <span>Today's Adventure</span></button>
-        <button class="nav-item" data-view="itinerary">🗓 <span>Itinerary</span></button>
-        <button class="nav-item" data-view="places">🏯 <span>Places</span></button>
-        <button class="nav-item" data-view="transit">🚆 <span>Transit</span></button>
-        <button class="nav-item" data-view="map">🗺 <span>Map</span></button>
-        <button class="nav-item" data-view="dayroute">🧭 <span>Day Route</span></button>
-        <button class="nav-item" data-view="food">🍜 <span>Food</span></button>
-        <button class="nav-item" data-view="budget">¥ <span>Budget</span></button>
-        <button class="nav-item" data-view="tools">🎒 <span>Trip Tools</span></button>
+        <div class="nav-label">Trip</div>
+        <button class="nav-item active" data-view="today"><span class="nav-ico" aria-hidden="true">🏠</span><span>Today's Adventure</span></button>
+        <button class="nav-item" data-view="itinerary"><span class="nav-ico" aria-hidden="true">🗓</span><span>Itinerary</span></button>
+        <button class="nav-item" data-view="dayroute"><span class="nav-ico" aria-hidden="true">🧭</span><span>Day Route</span></button>
+        <div class="nav-label">Explore</div>
+        <button class="nav-item" data-view="places"><span class="nav-ico" aria-hidden="true">🏯</span><span>Places</span></button>
+        <button class="nav-item" data-view="food"><span class="nav-ico" aria-hidden="true">🍜</span><span>Food</span></button>
+        <button class="nav-item" data-view="map"><span class="nav-ico" aria-hidden="true">🗺</span><span>Map</span></button>
+        <button class="nav-item" data-view="transit"><span class="nav-ico" aria-hidden="true">🚆</span><span>Transit</span></button>
+        <div class="nav-label">Plan</div>
+        <button class="nav-item" data-view="budget"><span class="nav-ico" aria-hidden="true">¥</span><span>Budget</span></button>
+        <button class="nav-item" data-view="tools"><span class="nav-ico" aria-hidden="true">🎒</span><span>Trip Tools</span></button>
+        <button class="nav-item" data-view="verify"><span class="nav-ico" aria-hidden="true">🔎</span><span>Fact check</span></button>
       </nav>
       <div class="sidebar-footer">
-        <span>R3 • NAVIGATION REBUILD</span>
+        <button class="nav-item ui-mode-drawer" id="uiModeDrawer" type="button"><span class="nav-ico" aria-hidden="true">👾</span><span>16-bit mode</span></button>
         <span class="ui-mode-label">MODERN UI</span>
         <span class="offline-badge">OFFLINE-READY</span>
-        <small>App created by Isay Navarro, MD.<br>Latest version October 2026.</small>
       </div>
     </aside>
+    <div class="nav-backdrop" id="navBackdrop" hidden></div>
 
     <main id="main" class="main-content" tabindex="-1"></main>
 
+    <footer class="site-foot">
+      App created by Isabella Navarro, MD. Latest version November 2026. <a href="mailto:isaymotion@gmail.com">isaymotion@gmail.com</a>
+    </footer>
+
     <nav class="mobile-nav" aria-label="Primary navigation">
-      <button data-view="today" class="active">🏠<small>Today</small></button>
-      <button data-view="itinerary">🗓<small>Plan</small></button>
-      <button data-view="places">🏯<small>Places</small></button>
-      <button data-view="transit">🚆<small>Transit</small></button>
-      <button data-view="dayroute">🧭<small>Route</small></button>
-      <button data-view="budget">¥<small>Budget</small></button>
+      <button data-view="today" class="active"><span aria-hidden="true">🏠</span><small>Today</small></button>
+      <button data-view="itinerary"><span aria-hidden="true">🗓</span><small>Plan</small></button>
+      <button data-view="places"><span aria-hidden="true">🏯</span><small>Places</small></button>
+      <button data-view="food"><span aria-hidden="true">🍜</span><small>Food</small></button>
+      <button data-view="dayroute"><span aria-hidden="true">🧭</span><small>Route</small></button>
+      <button data-view="budget"><span aria-hidden="true">¥</span><small>Budget</small></button>
     </nav>
   </div>
   <script type="module" src="app.js"></script>
