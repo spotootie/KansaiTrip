@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kansai-adventure-r4-p1';
+const CACHE_NAME = 'kansai-adventure-r4-p2';
 const APP_SHELL = [
   "./",
   "./index.html",

@@ -39,7 +39,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": "https://koko-hotels.com/osaka-shinsekai/",
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "55-yumiyacho": {
     "placeId": "55-yumiyacho",
@@ -187,7 +193,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 7
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "kix": {
     "placeId": "kix",
@@ -252,7 +264,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 2
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": "https://www.kansai-airport.or.jp/en/",
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "umeda-sky-building": {
     "placeId": "umeda-sky-building",
@@ -261,14 +279,14 @@ export const encyclopediaIndex = {
     "category": "attraction",
     "overview": "A attraction stop in Osaka included in your Kansai itinerary. Use this entry for trip context, practical planning and the best external references before you go.",
     "practical": {
-      "hours": "Typically 09:30–22:30; last admission is earlier. Verify the date before visiting.",
-      "admission": "Paid; observatory admission applies.",
+      "hours": "09:30–22:30; last admission 22:00.",
+      "admission": "¥2,000 adult; ¥500 ages 4–12.",
       "duration": "1–2 hours",
-      "best": "Late afternoon into evening for views and city lights."
+      "best": "Late afternoon into evening for the city view."
     },
     "location": {
-      "label": "Osaka, Japan",
-      "verified": false,
+      "label": "1-1-88 Oyodonaka, Kita-ku, Osaka",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -307,7 +325,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 1
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Source-backed practical information verified October 6, 2026 against Official Umeda Sky Building guide. Check the linked source again near the visit because hours, closures, prices and seasonal operations can change.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://www.skybldg.co.jp/en/",
+      "sourceLabel": "Official Umeda Sky Building guide"
+    }
   },
   "moeyo-mensuke": {
     "placeId": "moeyo-mensuke",
@@ -346,7 +370,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "hanamaruken": {
     "placeId": "hanamaruken",
@@ -371,7 +401,13 @@ export const encyclopediaIndex = {
       "maps": "https://www.google.com/maps/search/?api=1&query=Hanamaruken%2C%20Osaka%2C%20Japan"
     },
     "occurrences": [],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "tennoji-zoo": {
     "placeId": "tennoji-zoo",
@@ -380,14 +416,14 @@ export const encyclopediaIndex = {
     "category": "attraction",
     "overview": "A attraction stop in Osaka included in your Kansai itinerary. Use this entry for trip context, practical planning and the best external references before you go.",
     "practical": {
-      "hours": "Typically daytime hours; closed on scheduled weekly/holiday dates. Verify the December 1 schedule.",
-      "admission": "Paid; verify current resident/visitor rates.",
+      "hours": "09:30–17:00; last admission 16:00. Closed Mondays (or following weekday when Monday is a holiday).",
+      "admission": "¥800 adults; ¥200 elementary/junior-high students; preschool free.",
       "duration": "2–3 hours",
-      "best": "Morning to early afternoon, especially in cooler weather."
+      "best": "Morning to early afternoon."
     },
     "location": {
-      "label": "Osaka, Japan",
-      "verified": false,
+      "label": "1-108 Chausuyamacho, Tennoji-ku, Osaka",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -410,7 +446,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Source-backed practical information verified October 6, 2026 against Official Tennoji Zoo visitor information. Check the linked source again near the visit because hours, closures, prices and seasonal operations can change.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://www.tennojizoo.jp/en/info/outline/",
+      "sourceLabel": "Official Tennoji Zoo visitor information"
+    }
   },
   "gosakudon": {
     "placeId": "gosakudon",
@@ -452,7 +494,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "loft-abeno": {
     "placeId": "loft-abeno",
@@ -494,7 +542,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "minoh-park": {
     "placeId": "minoh-park",
@@ -503,14 +557,14 @@ export const encyclopediaIndex = {
     "category": "attraction",
     "overview": "A attraction stop in Osaka included in your Kansai itinerary. Use this entry for trip context, practical planning and the best external references before you go.",
     "practical": {
-      "hours": "Outdoor park; generally accessible throughout the day. Individual facilities have their own hours.",
-      "admission": "Park access is generally free; paid facilities may differ.",
+      "hours": "Outdoor park/trail; access is generally available during the day. Facilities and seasonal conditions vary.",
+      "admission": "Park access is generally free.",
       "duration": "2–4 hours",
-      "best": "Morning or early afternoon for the waterfall walk; autumn foliage can be especially attractive."
+      "best": "Morning or early afternoon; late November is especially noted for autumn foliage."
     },
     "location": {
-      "label": "Osaka, Japan",
-      "verified": false,
+      "label": "1-18 Minookoen, Minoo-shi, Osaka",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -533,7 +587,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Source-backed practical information verified October 6, 2026 against Japan National Tourism Organization. Check the linked source again near the visit because hours, closures, prices and seasonal operations can change.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://www.japan.travel/en/spot/1080/",
+      "sourceLabel": "Japan National Tourism Organization"
+    }
   },
   "sunshine": {
     "placeId": "sunshine",
@@ -572,7 +632,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "loft-umeda": {
     "placeId": "loft-umeda",
@@ -614,7 +680,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "osaka-castle": {
     "placeId": "osaka-castle",
@@ -623,13 +695,13 @@ export const encyclopediaIndex = {
     "category": "attraction",
     "overview": "A attraction stop in Osaka included in your Kansai itinerary. Use this entry for trip context, practical planning and the best external references before you go.",
     "practical": {
-      "hours": "Main tower typically 09:00–17:00; last admission earlier. Park grounds have broader access.",
-      "admission": "Paid for the main tower/museum; grounds generally free.",
-      "duration": "2–3 hours",
-      "best": "Morning or late afternoon; allow extra time for the surrounding park."
+      "hours": "09:00–18:00; last admission 17:30. New Year closure Dec 28–Jan 1.",
+      "admission": "¥1,200 adults; ¥600 university/high-school students; junior-high and younger free.",
+      "duration": "1–3 hours",
+      "best": "Morning or late afternoon; allow extra time for the park."
     },
     "location": {
-      "label": "1-1 Osakajo, Chuo-ku, Osaka 540-0002, Japan",
+      "label": "1-1 Osakajo, Chuo-ku, Osaka",
       "verified": true,
       "coordinates": {
         "lat": 34.6873153,
@@ -659,7 +731,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Location verified in the app location layer."
+    "sourceNote": "Source-backed practical information verified October 6, 2026 against Osaka tourism official information. Check the linked source again near the visit because hours, closures, prices and seasonal operations can change.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://www.osaka-info.jp/en/spot/osaka-castle-main-keep/",
+      "sourceLabel": "Osaka tourism official information"
+    }
   },
   "park-option": {
     "placeId": "park-option",
@@ -698,7 +776,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "togetsukyo-bridge": {
     "placeId": "togetsukyo-bridge",
@@ -707,14 +791,14 @@ export const encyclopediaIndex = {
     "category": "attraction",
     "overview": "A attraction stop in Kyoto included in your Kansai itinerary. Use this entry for trip context, practical planning and the best external references before you go.",
     "practical": {
-      "hours": "Outdoor public landmark; bridge access is generally available throughout the day.",
+      "hours": "Outdoor public landmark; accessible throughout the day.",
       "admission": "Free.",
       "duration": "20–40 minutes",
-      "best": "Early morning or late afternoon to reduce crowding."
+      "best": "Early morning or late afternoon for a calmer experience."
     },
     "location": {
-      "label": "Kyoto, Japan",
-      "verified": false,
+      "label": "Arashiyama, Ukyo-ku, Kyoto",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -737,7 +821,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Source-backed practical information verified October 6, 2026 against Japan National Tourism Organization. Check the linked source again near the visit because hours, closures, prices and seasonal operations can change.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://www.japan.travel/en/spot/1142/",
+      "sourceLabel": "Japan National Tourism Organization"
+    }
   },
   "arashiyama-bamboo-grove": {
     "placeId": "arashiyama-bamboo-grove",
@@ -752,8 +842,8 @@ export const encyclopediaIndex = {
       "best": "Early morning for a quieter walk."
     },
     "location": {
-      "label": "Kyoto, Japan",
-      "verified": false,
+      "label": "Sagano/Arashiyama, Ukyo-ku, Kyoto",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -779,7 +869,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Source-backed practical information verified October 6, 2026 against Japan National Tourism Organization. Check the linked source again near the visit because hours, closures, prices and seasonal operations can change.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://www.japan.travel/en/spot/1141/",
+      "sourceLabel": "Japan National Tourism Organization"
+    }
   },
   "saga-toriimoto": {
     "placeId": "saga-toriimoto",
@@ -821,7 +917,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": "https://kyoto.travel/en/areas/arashiyama.html",
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "otagi-nenbutsuji": {
     "placeId": "otagi-nenbutsuji",
@@ -830,14 +932,14 @@ export const encyclopediaIndex = {
     "category": "attraction",
     "overview": "A attraction stop in Kyoto included in your Kansai itinerary. Use this entry for trip context, practical planning and the best external references before you go.",
     "practical": {
-      "hours": "Typically 08:00–16:30; verify seasonal closing details.",
-      "admission": "Paid temple admission.",
+      "hours": "09:00–16:00; closed Wednesdays and Saturdays according to the temple visitor guide.",
+      "admission": "¥1,000; under 10 free.",
       "duration": "45–75 minutes",
       "best": "Morning or mid-afternoon."
     },
     "location": {
-      "label": "Kyoto, Japan",
-      "verified": false,
+      "label": "2-5 Fukatani-cho, Saga-Toriimoto, Ukyo-ku, Kyoto 616-8439",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -863,7 +965,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Source-backed practical information verified October 6, 2026 against Official Otagi Nenbutsuji visitor guide. Check the linked source again near the visit because hours, closures, prices and seasonal operations can change.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://www.otagiji.com/visit-en",
+      "sourceLabel": "Official Otagi Nenbutsuji visitor guide"
+    }
   },
   "adashino-nenbutsuji": {
     "placeId": "adashino-nenbutsuji",
@@ -872,14 +980,14 @@ export const encyclopediaIndex = {
     "category": "attraction",
     "overview": "A attraction stop in Kyoto included in your Kansai itinerary. Use this entry for trip context, practical planning and the best external references before you go.",
     "practical": {
-      "hours": "Typically 09:00–16:30; verify seasonal schedule.",
-      "admission": "Paid temple admission.",
+      "hours": "09:00–16:30 reception; in December reception closes at 15:30. Temporary closures may occur.",
+      "admission": "¥500 adults; ¥400 junior/high-school students; elementary and younger free with guardian.",
       "duration": "45–75 minutes",
-      "best": "Morning or mid-afternoon."
+      "best": "Morning or early afternoon, especially because December reception closes earlier."
     },
     "location": {
-      "label": "Kyoto, Japan",
-      "verified": false,
+      "label": "17 Sagatoriimoto Adashinocho, Ukyo-ku, Kyoto 616-8436",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -905,7 +1013,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Source-backed practical information verified October 6, 2026 against Official Adashino Nenbutsuji visitor guide. Check the linked source again near the visit because hours, closures, prices and seasonal operations can change.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://nenbutsuji.jp/eng/",
+      "sourceLabel": "Official Adashino Nenbutsuji visitor guide"
+    }
   },
   "kimono-forest": {
     "placeId": "kimono-forest",
@@ -944,7 +1058,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": "https://www.kyotoarashiyama.jp/en/",
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "nijo-castle": {
     "placeId": "nijo-castle",
@@ -953,14 +1073,14 @@ export const encyclopediaIndex = {
     "category": "attraction",
     "overview": "A attraction stop in Kyoto included in your Kansai itinerary. Use this entry for trip context, practical planning and the best external references before you go.",
     "practical": {
-      "hours": "Typically 08:45–17:00; last admission earlier. Some areas may have separate hours.",
-      "admission": "Paid.",
+      "hours": "08:45–16:00 entry; castle closes 17:00. Ninomaru-goten has December closure dates including Tuesdays in December.",
+      "admission": "Castle entry ¥800 adults; ¥400 junior/high-school students; ¥300 elementary students. Palace options may cost extra.",
       "duration": "2–3 hours",
       "best": "Morning for a more comfortable visit."
     },
     "location": {
-      "label": "Kyoto, Japan",
-      "verified": false,
+      "label": "541 Nijo-jo-cho, Horikawa-nishi-iru, Nijo-jo-dori, Nakagyo-ku, Kyoto 604-8301",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -983,7 +1103,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Source-backed practical information verified October 6, 2026 against Official Nijo-jo Castle visitor guide. Check the linked source again near the visit because hours, closures, prices and seasonal operations can change.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://nijo-jocastle.city.kyoto.lg.jp/guide/annai/?lang=en",
+      "sourceLabel": "Official Nijo-jo Castle visitor guide"
+    }
   },
   "kyoto-manga-museum": {
     "placeId": "kyoto-manga-museum",
@@ -992,14 +1118,14 @@ export const encyclopediaIndex = {
     "category": "attraction",
     "overview": "A attraction stop in Kyoto included in your Kansai itinerary. Use this entry for trip context, practical planning and the best external references before you go.",
     "practical": {
-      "hours": "Typically 10:00–17:00; verify closure days and last admission.",
-      "admission": "Paid.",
+      "hours": "10:00–17:00; last admission 16:30",
+      "admission": "¥1,200 adults 19+; ¥400 ages 13–18; ¥200 ages 6–12",
       "duration": "1.5–3 hours",
-      "best": "Late morning or afternoon."
+      "best": "Late morning or early afternoon; allow time for the permanent collection and reading areas."
     },
     "location": {
-      "label": "Kyoto, Japan",
-      "verified": false,
+      "label": "Karasuma-Oike, Nakagyo-ku, Kyoto 604-0846, Japan",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -1022,7 +1148,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Current hours and admission are from the Kyoto International Manga Museum’s official site and ticketing information. Closure dates should be checked against the museum calendar for Dec 4.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://kyotomm.jp/en/",
+      "sourceLabel": "Kyoto International Manga Museum official site."
+    }
   },
   "kyoto-garden": {
     "placeId": "kyoto-garden",
@@ -1031,19 +1163,19 @@ export const encyclopediaIndex = {
     "category": "choice",
     "overview": "An itinerary choice point. Review the available alternatives and confirm which option you will take before the day.",
     "practical": {
-      "hours": "Varies by selected option.",
-      "admission": "Varies by selected option.",
-      "duration": "Varies by selected option.",
-      "best": "Choose based on weather, opening hours and transit convenience."
+      "hours": "09:00–17:00; last admission 16:00. Conservatory 10:00–16:00, last entry 15:30. Closed Dec 28–Jan 4.",
+      "admission": "¥500 adults; ¥250 high-school students/seniors 65+; junior-high and younger free.",
+      "duration": "1.5–3 hours",
+      "best": "Morning through mid-afternoon; autumn foliage is a highlight."
     },
     "location": {
-      "label": "Kyoto, Japan",
-      "verified": false,
+      "label": "Shimogamo Hangi-cho, Sakyo-ku, Kyoto 606-0823",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
       "wikipedia": "https://en.wikipedia.org/w/index.php?search=Kyoto%20Gyoen%20%2F%20Kyoto%20Botanical%20Garden",
-      "official": null,
+      "official": "https://www.kyotobotanicalgardens.jp/english",
       "maps": "https://www.google.com/maps/search/?api=1&query=Kyoto%20Gyoen%20%2F%20Kyoto%20Botanical%20Garden%2C%20Kyoto%2C%20Japan"
     },
     "occurrences": [
@@ -1061,7 +1193,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Source-backed practical information verified October 6, 2026 against Official Kyoto Botanical Garden. Check the linked source again near the visit because hours, closures, prices and seasonal operations can change.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://www.kyotobotanicalgardens.jp/english",
+      "sourceLabel": "Official Kyoto Botanical Garden"
+    }
   },
   "kyoto-station": {
     "placeId": "kyoto-station",
@@ -1151,7 +1289,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 3
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": "https://www.kyoto-station-building.co.jp/lang/en/",
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "bookoff-kawaramachi-opa": {
     "placeId": "bookoff-kawaramachi-opa",
@@ -1160,14 +1304,14 @@ export const encyclopediaIndex = {
     "category": "shopping",
     "overview": "A shopping stop in Kyoto included in your Kansai itinerary. Check the store's current hours and stock-sensitive details before setting out.",
     "practical": {
-      "hours": "Retail hours vary; verify the current store schedule before visiting.",
-      "admission": "Free entry; purchases extra.",
+      "hours": "11:00–22:00",
+      "admission": "Free entry; purchases priced individually.",
       "duration": "30–90 minutes",
-      "best": "Late morning through afternoon, when most shops are open."
+      "best": "Late afternoon or evening; useful as a flexible shopping stop."
     },
     "location": {
-      "label": "Kyoto, Japan",
-      "verified": false,
+      "label": "Kawaramachi OPA 8F, Nakagyo Ward, Kyoto, Japan",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -1193,7 +1337,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Store hours and address are from BOOKOFF’s current store listing. Inventory and promotions can change.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://www.bookoff.co.jp/inbound/shop20461.html",
+      "sourceLabel": "BOOKOFF official store listing."
+    }
   },
   "hirakata-park": {
     "placeId": "hirakata-park",
@@ -1202,13 +1352,13 @@ export const encyclopediaIndex = {
     "category": "attraction",
     "overview": "A attraction stop in Hirakata included in your Kansai itinerary. Use this entry for trip context, practical planning and the best external references before you go.",
     "practical": {
-      "hours": "Seasonal hours and attraction operations vary; verify the December 6 schedule.",
-      "admission": "Paid; attraction rides may have separate pricing.",
+      "hours": "Date-specific; check the official operating calendar for Dec 6",
+      "admission": "Ticket type and price vary; check the official ticket page for the visit date",
       "duration": "3–5 hours",
-      "best": "Arrive near opening and check the seasonal ride calendar."
+      "best": "Arrive near opening if you want rides with less waiting; allow more time if using the park as a major activity."
     },
     "location": {
-      "label": "Hirakata, Japan",
+      "label": "Hirakata Park, Hirakata, Osaka, Japan",
       "verified": false,
       "coordinates": null
     },
@@ -1235,7 +1385,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hirakata Park publishes a date-specific operating calendar and ticket information. Exact Dec 6 hours and pricing should be checked against the official calendar before travel.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://www.hirakatapark.co.jp/",
+      "sourceLabel": "Hirakata Park official site; date-specific details require calendar check."
+    }
   },
   "nintendo-kyoto": {
     "placeId": "nintendo-kyoto",
@@ -1277,7 +1433,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": "https://www.nintendo.com/jp/en/official/kyoto/",
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "mandarake-kyoto": {
     "placeId": "mandarake-kyoto",
@@ -1286,14 +1448,14 @@ export const encyclopediaIndex = {
     "category": "shopping",
     "overview": "A shopping stop in Kyoto included in your Kansai itinerary. Check the store's current hours and stock-sensitive details before setting out.",
     "practical": {
-      "hours": "Retail hours vary; verify the current store schedule before visiting.",
-      "admission": "Free entry; purchases extra.",
+      "hours": "12:00–20:00; generally open daily except Kyoto Takashimaya holidays",
+      "admission": "Free entry; purchases priced individually.",
       "duration": "30–90 minutes",
-      "best": "Late morning through afternoon, when most shops are open."
+      "best": "Afternoon, after the store opens."
     },
     "location": {
-      "label": "Kyoto, Japan",
-      "verified": false,
+      "label": "Kyoto Takashimaya S.C. [T8] 4F, 35 Otabi-cho, Shijo-dori, Kyoto, Japan",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -1319,7 +1481,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Current hours and address are from Mandarake Kyoto’s official store page. Kyoto Takashimaya closure days can affect access.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://www.mandarake.co.jp/dir/kyt/home-en.html",
+      "sourceLabel": "Mandarake official Kyoto store page."
+    }
   },
   "b-side-label-kyoto": {
     "placeId": "b-side-label-kyoto",
@@ -1328,14 +1496,14 @@ export const encyclopediaIndex = {
     "category": "shopping",
     "overview": "A shopping stop in Kyoto included in your Kansai itinerary. Check the store's current hours and stock-sensitive details before setting out.",
     "practical": {
-      "hours": "Retail hours vary; verify the current store schedule before visiting.",
-      "admission": "Free entry; purchases extra.",
-      "duration": "30–90 minutes",
-      "best": "Late morning through afternoon, when most shops are open."
+      "hours": "12:00–20:00; closed the 3rd Wednesday except when that Wednesday is a holiday",
+      "admission": "Free entry; purchases priced individually.",
+      "duration": "20–45 minutes",
+      "best": "Afternoon, when the shop is open."
     },
     "location": {
-      "label": "Kyoto, Japan",
-      "verified": false,
+      "label": "521 Higashigawacho, Teramachi-dori, Takoyakushi Kudaru, Nakagyo-ku, Kyoto, Japan",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -1361,7 +1529,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Current Kyoto store address and closure pattern are from B-SIDE LABEL’s official store directory.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://bside-label.com/en",
+      "sourceLabel": "B-SIDE LABEL official store directory."
+    }
   },
   "honeys-kyoto": {
     "placeId": "honeys-kyoto",
@@ -1403,7 +1577,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "sumiyaki-unafuji-kyoto": {
     "placeId": "sumiyaki-unafuji-kyoto",
@@ -1445,7 +1625,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "nintendo-museum": {
     "placeId": "nintendo-museum",
@@ -1454,18 +1640,15 @@ export const encyclopediaIndex = {
     "category": "attraction",
     "overview": "A attraction stop in Uji included in your Kansai itinerary. Use this entry for trip context, practical planning and the best external references before you go.",
     "practical": {
-      "hours": "Timed-entry operation; verify the ticket date, entry time and current museum hours.",
-      "admission": "Paid; advance reservation/ticketing is required.",
-      "duration": "2–3 hours",
-      "best": "Use the reserved entry time and allow time for exhibits."
+      "hours": "10:00–20:00; closed Tuesdays, with holiday exceptions; Dec 30–Jan 3 closed",
+      "admission": "¥3,300 adults 18+; ¥2,200 ages 12–17; ¥1,100 ages 6–11; preschool free",
+      "duration": "2–4 hours",
+      "best": "Use the reserved entry time; allow several hours because interactive exhibits and the museum shop are inside the timed visit."
     },
     "location": {
       "label": "56 Kaguraden, Ogura-cho, Uji-shi, Kyoto 611-0042, Japan",
       "verified": true,
-      "coordinates": {
-        "lat": 34.89278,
-        "lng": 135.78417
-      }
+      "coordinates": null
     },
     "resources": {
       "wikipedia": "https://en.wikipedia.org/wiki/Nintendo_Museum",
@@ -1490,7 +1673,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Location verified in the app location layer."
+    "sourceNote": "Nintendo’s official museum guide confirms current hours, prices and timed-entry requirements. December 2026 ticket reservations are currently being accepted through Nintendo’s official system.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://museum.nintendo.com/en/guide/index.html",
+      "sourceLabel": "Nintendo Museum official user guide."
+    }
   },
   "andot-kyoto": {
     "placeId": "andot-kyoto",
@@ -1500,13 +1689,13 @@ export const encyclopediaIndex = {
     "overview": "A booked/participatory experience in Kyoto. Keep the booking confirmation handy and verify arrival instructions.",
     "practical": {
       "hours": "Booked session: Dec 7, 10:00–16:30. Follow the booking confirmation for exact arrival instructions.",
-      "admission": "Booked service; price per reservation.",
-      "duration": "30–90 minutes",
+      "admission": "Booking-dependent.",
+      "duration": "Booking-dependent",
       "best": "Arrive with buffer before the booked time."
     },
     "location": {
-      "label": "Kyoto, Japan",
-      "verified": false,
+      "label": "Kyoto; exact booking address should be checked in the confirmation.",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -1548,7 +1737,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 1
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Source-backed practical information verified October 6, 2026 against Official andot Kyoto site. Check the linked source again near the visit because hours, closures, prices and seasonal operations can change.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://andotkyoto.com/",
+      "sourceLabel": "Official andot Kyoto site"
+    }
   },
   "zenkyo-an": {
     "placeId": "zenkyo-an",
@@ -1590,7 +1785,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "yasaka-shrine": {
     "placeId": "yasaka-shrine",
@@ -1599,14 +1800,14 @@ export const encyclopediaIndex = {
     "category": "attraction",
     "overview": "A attraction stop in Kyoto included in your Kansai itinerary. Use this entry for trip context, practical planning and the best external references before you go.",
     "practical": {
-      "hours": "Shrine grounds are generally accessible; individual facilities/events vary.",
-      "admission": "Free for shrine grounds; special areas/events may differ.",
+      "hours": "Shrine grounds open 24 hours; shrine office 09:00–17:00",
+      "admission": "Free entry",
       "duration": "30–60 minutes",
-      "best": "Early morning or evening."
+      "best": "Early morning for a quieter visit; evening is also atmospheric around Gion."
     },
     "location": {
-      "label": "Kyoto, Japan",
-      "verified": false,
+      "label": "625 Gionmachi Kitagawa, Higashiyama-ku, Kyoto, Japan",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -1632,7 +1833,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Yasaka Shrine’s official access page states that the grounds are accessible 24 hours and the shrine office operates 09:00–17:00.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://www.yasaka-jinja.or.jp/access/",
+      "sourceLabel": "Yasaka Shrine official access page."
+    }
   },
   "jizo-do-kyoto": {
     "placeId": "jizo-do-kyoto",
@@ -1674,7 +1881,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "gu-mina-kyoto": {
     "placeId": "gu-mina-kyoto",
@@ -1732,7 +1945,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 1
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "kyoto-aquarium": {
     "placeId": "kyoto-aquarium",
@@ -1741,14 +1960,14 @@ export const encyclopediaIndex = {
     "category": "attraction",
     "overview": "A attraction stop in Kyoto included in your Kansai itinerary. Use this entry for trip context, practical planning and the best external references before you go.",
     "practical": {
-      "hours": "Typically daytime hours; verify the Dec 8 schedule and last admission.",
-      "admission": "Paid.",
+      "hours": "Date-specific hours; admission/processing generally closes one hour before closing. Open year-round except temporary closures.",
+      "admission": "From Feb 10, 2026: ¥2,600 adults, ¥2,000 high-school, ¥1,400 elementary/junior-high, ¥900 ages 3+.",
       "duration": "1.5–2.5 hours",
       "best": "Morning or early afternoon."
     },
     "location": {
-      "label": "Kyoto, Japan",
-      "verified": false,
+      "label": "35-1 Kankiji-cho, Shimogyo-ku, Kyoto 600-8835",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -1774,7 +1993,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Source-backed practical information verified October 6, 2026 against Official Kyoto Aquarium access/hours. Check the linked source again near the visit because hours, closures, prices and seasonal operations can change.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://www.kyoto-aquarium.com/about/access/index.html",
+      "sourceLabel": "Official Kyoto Aquarium access/hours"
+    }
   },
   "nippombashi-station": {
     "placeId": "nippombashi-station",
@@ -1816,7 +2041,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "gyomu-super-kozu": {
     "placeId": "gyomu-super-kozu",
@@ -1858,7 +2089,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "dotonbori": {
     "placeId": "dotonbori",
@@ -1867,14 +2104,14 @@ export const encyclopediaIndex = {
     "category": "attraction",
     "overview": "A attraction stop in Osaka included in your Kansai itinerary. Use this entry for trip context, practical planning and the best external references before you go.",
     "practical": {
-      "hours": "Outdoor entertainment/dining district; access is continuous, but businesses set their own hours.",
-      "admission": "Free to explore.",
-      "duration": "1–2 hours",
-      "best": "Evening for the illuminated signs; expect crowds."
+      "hours": "Varies by individual store and restaurant",
+      "admission": "Free to explore the district; food, shopping and entertainment priced individually.",
+      "duration": "1–3 hours",
+      "best": "Evening for illuminated signs and nightlife; morning/early afternoon is quieter."
     },
     "location": {
-      "label": "Osaka, Japan",
-      "verified": false,
+      "label": "Dotonbori, Chuo Ward, Osaka, Japan",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -1900,7 +2137,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Osaka’s official tourism guide identifies Dotonbori as a shopping, dining and entertainment district and notes that business hours vary by store.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://www.osaka-info.jp/en/spot/dotonbori/",
+      "sourceLabel": "Official Osaka tourism guide."
+    }
   },
   "shinsaibashi-parco": {
     "placeId": "shinsaibashi-parco",
@@ -1942,7 +2185,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": "https://shinsaibashi.parco.jp.e.am.hp.transer.com/",
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "surugaya-nipponbashi-otomekan": {
     "placeId": "surugaya-nipponbashi-otomekan",
@@ -1984,7 +2233,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "universal-studios-japan": {
     "placeId": "universal-studios-japan",
@@ -1993,13 +2248,13 @@ export const encyclopediaIndex = {
     "category": "attraction",
     "overview": "A attraction stop in Osaka included in your Kansai itinerary. Use this entry for trip context, practical planning and the best external references before you go.",
     "practical": {
-      "hours": "Opening hours vary by date and season. Check the official calendar for Dec 9.",
-      "admission": "Paid; dated admission/tickets and optional timed/express products may apply.",
+      "hours": "Date-specific; official calendar warns hours can change without notice. Check Dec 9 schedule immediately before visiting.",
+      "admission": "Dated Studio Pass required; price varies by visit date. Optional Express Pass/timed-entry products may apply.",
       "duration": "Full day",
-      "best": "Arrive before park opening and prioritize timed attractions."
+      "best": "Arrive before scheduled opening and prioritize time-sensitive attractions."
     },
     "location": {
-      "label": "2-1-33 Sakurajima, Konohana-ku, Osaka 554-0031, Japan",
+      "label": "2-1-33 Sakurajima, Konohana-ku, Osaka",
       "verified": true,
       "coordinates": {
         "lat": 34.6655,
@@ -2026,7 +2281,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Location verified in the app location layer."
+    "sourceNote": "Source-backed practical information verified October 6, 2026 against Official USJ operation-hours schedule. Check the linked source again near the visit because hours, closures, prices and seasonal operations can change.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://www.usj.co.jp/web/en/us/park-guide/schedule/park-hour2",
+      "sourceLabel": "Official USJ operation-hours schedule"
+    }
   },
   "hozenji": {
     "placeId": "hozenji",
@@ -2068,7 +2329,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": "https://osaka-info.jp/en/spot/hozenji/",
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "mugen-ramen": {
     "placeId": "mugen-ramen",
@@ -2110,7 +2377,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "kuromon-market": {
     "placeId": "kuromon-market",
@@ -2119,14 +2392,14 @@ export const encyclopediaIndex = {
     "category": "attraction",
     "overview": "A attraction stop in Osaka included in your Kansai itinerary. Use this entry for trip context, practical planning and the best external references before you go.",
     "practical": {
-      "hours": "Individual stalls vary; many operate from morning into afternoon. Verify individual vendors.",
-      "admission": "Free to browse; food purchases extra.",
+      "hours": "Varies by individual shop",
+      "admission": "Free to enter the market; food and purchases priced individually.",
       "duration": "1–2 hours",
-      "best": "Morning, especially for breakfast/snacks."
+      "best": "Morning for a more market-oriented atmosphere; midday is busier with visitors."
     },
     "location": {
-      "label": "Osaka, Japan",
-      "verified": false,
+      "label": "2-4-1 Nipponbashi, Chuo-ku, Osaka, Japan",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -2152,7 +2425,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Osaka’s official tourism guide describes approximately 150 shops, recommends 1–2 hours, and notes that individual opening hours vary.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://discover.osaka-info.jp/en/spots/kuromon-market",
+      "sourceLabel": "Official Osaka tourism guide."
+    }
   },
   "super-potato-ota-road": {
     "placeId": "super-potato-ota-road",
@@ -2194,7 +2473,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "surugaya-ota-road": {
     "placeId": "surugaya-ota-road",
@@ -2236,7 +2521,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "k-books-namba-ichibankan": {
     "placeId": "k-books-namba-ichibankan",
@@ -2278,7 +2569,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "sakimoto-bakery": {
     "placeId": "sakimoto-bakery",
@@ -2320,7 +2617,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "shinsekai": {
     "placeId": "shinsekai",
@@ -2362,7 +2665,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": "https://osaka-info.jp/en/spot/shinsekai/",
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "tsutenkaku": {
     "placeId": "tsutenkaku",
@@ -2371,14 +2680,14 @@ export const encyclopediaIndex = {
     "category": "attraction",
     "overview": "A attraction stop in Osaka included in your Kansai itinerary. Use this entry for trip context, practical planning and the best external references before you go.",
     "practical": {
-      "hours": "Typically 09:00–21:00; last admission earlier. Verify current schedule.",
-      "admission": "Paid observation facilities.",
+      "hours": "General Observation Deck 09:00–21:45 (last entry 21:15); other facilities have separate hours",
+      "admission": "¥1,500 regular admission for the general observation deck",
       "duration": "45–90 minutes",
-      "best": "Late afternoon/evening."
+      "best": "Late afternoon into evening for city views and illuminated Shinsekai."
     },
     "location": {
-      "label": "Osaka, Japan",
-      "verified": false,
+      "label": "1-18-6 Ebisuhigashi, Naniwa-ku, Osaka, Japan",
+      "verified": true,
       "coordinates": null
     },
     "resources": {
@@ -2404,7 +2713,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Current hours, regular admission, address and access are from the official Osaka tourism listing. Individual attractions inside the tower have separate conditions.",
+    "verification": {
+      "status": "source-backed",
+      "verifiedDate": "2026-10-06",
+      "source": "https://www.osaka-info.jp/en/spot/tsutenkaku/",
+      "sourceLabel": "Official Osaka tourism guide."
+    }
   },
   "kushiyakiyatai": {
     "placeId": "kushiyakiyatai",
@@ -2446,7 +2761,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "round1-sennichimae": {
     "placeId": "round1-sennichimae",
@@ -2488,7 +2809,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": "https://www.round1.co.jp/shop/tenpo/osaka-sennichimae.html",
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "gee-store-osaka": {
     "placeId": "gee-store-osaka",
@@ -2530,7 +2857,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "sur-pla-dotonbori": {
     "placeId": "sur-pla-dotonbori",
@@ -2572,7 +2905,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "tempura-makino-namba": {
     "placeId": "tempura-makino-namba",
@@ -2614,7 +2953,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": null,
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "kiddy-land-umeda": {
     "placeId": "kiddy-land-umeda",
@@ -2653,7 +2998,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": "https://www.kiddyland.co.jp/shoplist/umeda/",
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "hep-five": {
     "placeId": "hep-five",
@@ -2692,7 +3043,13 @@ export const encyclopediaIndex = {
         "occurrenceIndex": 0
       }
     ],
-    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts."
+    "sourceNote": "Hours, admission and exact location should be verified before the visit; the app does not invent missing facts.",
+    "verification": {
+      "status": "verify-before-visit",
+      "verifiedDate": null,
+      "source": "https://www.hepfive.jp/",
+      "sourceLabel": "Official/reference link available; practical details not yet deeply verified in R3-P4."
+    }
   },
   "nishiki-tenmangu": {
     "placeId": "nishiki-tenmangu",

@@ -141,6 +141,15 @@ for (const p of trip.places) {
   };
 }
 
+// Keep researched details from the existing index; a rebuild only refreshes trip context.
+const previousPath = path.join(root,'data/encyclopedia-index.json');
+const previous = fs.existsSync(previousPath) ? JSON.parse(fs.readFileSync(previousPath,'utf8')) : {};
+for (const [id, entry] of Object.entries(encyclopedia)) {
+  for (const field of ['overview','practical','location','resources','sourceNote','verification']) {
+    if (previous[id]?.[field] !== undefined) entry[field] = previous[id][field];
+  }
+}
+
 fs.writeFileSync(path.join(root,'data/encyclopedia-index.json'), JSON.stringify(encyclopedia,null,2)+'\n');
 fs.writeFileSync(path.join(root,'data/encyclopedia-index.js'), `export const encyclopediaIndex = ${JSON.stringify(encyclopedia,null,2)};\n`);
 console.log(`Built ${Object.keys(encyclopedia).length} encyclopedia records.`);
