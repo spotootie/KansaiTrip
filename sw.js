@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kansai-adventure-r3-p9-home-art';
+const CACHE_NAME = 'kansai-adventure-r4-p1';
 const APP_SHELL = [
   "./",
   "./index.html",
