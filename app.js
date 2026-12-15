@@ -1114,6 +1114,16 @@ globalSearch?.addEventListener("keydown", e => {
 applyTheme(localStorage.getItem("kansai-theme") || "auto");
 document.documentElement.dataset.uiMode = localStorage.getItem("kansai-ui-mode") === "pixel" ? "pixel" : "modern";
 syncUiModeButton();
+
+// Colour themes (skins.js): picker sits under the text-size buttons in the Aa panel; choice saved as kansai-skin.
+if (window.Skins) {
+  Skins.init({
+    get: () => localStorage.getItem("kansai-skin") || "app",
+    set: v => { if (v === "app") localStorage.removeItem("kansai-skin"); else localStorage.setItem("kansai-skin", v); }
+  });
+  textSizePanel?.insertAdjacentHTML("beforeend", Skins.pickerHTML("Colour"));
+  document.addEventListener("change", e => { if (e.target?.name === "skin") Skins.set(e.target.value); });
+}
 applyTextSize(localStorage.getItem("kansai-text-size") || "100");
 
 const initialRoute = routeFromUrl();

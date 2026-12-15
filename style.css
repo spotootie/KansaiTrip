@@ -850,3 +850,6 @@ html[data-ui-mode="modern"] .encyclopedia-fact.is-unconfirmed { background:var(-
 /* ☰ only when the sidebar is a drawer; search icon only when the search bar is hidden */
 @media (min-width:1100px) { .menu-btn { display:none !important; } }
 @media (min-width:721px) { .search-btn { display:none !important; } }
+
+/* Colour themes (skins.js) */
+.text-size-panel__title { font-weight:800; font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 0 10px; }
