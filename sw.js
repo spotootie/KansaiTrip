@@ -1,6 +1,8 @@
 const PREFIX = 'kansai-adventure-';
-const VERSION = PREFIX + 'r5-colour-themes-2026-12-15';
+const VERSION = PREFIX + 'r6-offline-copy-2026-12-17';
 const APP_SHELL = [
+  "./js/offline.js",
+  "./offline-files.json",
   "./",
   "./index.html",
   "./style.css",
@@ -17,7 +19,6 @@ const APP_SHELL = [
   "./data/place-facts.js",
   "./data/place-facts.json",
   "./data/trip.json",
-  "./data/trip-meta.js",
   "./data/place-index.json",
   "./data/location-index.json",
   "./data/food-index.json",
