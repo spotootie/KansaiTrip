@@ -1001,7 +1001,9 @@ function applyTheme(mode) {
   const label = `Color theme: ${THEME_LABEL[mode] || THEME_LABEL.auto}`;
   themeToggle.setAttribute("aria-label", label); themeToggle.setAttribute("title", label);
   themeToggle.dataset.mode = mode;
+  document.querySelectorAll('[data-theme-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeMode === currentTheme())));
 }
+document.querySelector("#panelTheme")?.addEventListener("click", e => { const b = e.target.closest("[data-theme-mode]"); if (b) applyTheme(b.dataset.themeMode); });
 themeToggle.addEventListener("click", () => {
   const order = ["auto", "light", "dark"];
   applyTheme(order[(order.indexOf(currentTheme()) + 1) % order.length]);

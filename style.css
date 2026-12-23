@@ -853,3 +853,12 @@ html[data-ui-mode="modern"] .encyclopedia-fact.is-unconfirmed { background:var(-
 
 /* Colour themes (skins.js) */
 .text-size-panel__title { font-weight:800; font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 0 10px; }
+
+/* Dec 2026: calmer phone bar; theme lives in the Aa panel */
+.theme-title{margin-top:14px}
+#panelTheme{margin-bottom:14px}
+@media (max-width:720px){
+  #themeToggle,#uiModeToggle{display:none!important}
+  .ui-mode-drawer{display:flex!important}
+  .topbar .icon-button,.topbar .hist-btn{border-color:transparent}
+}

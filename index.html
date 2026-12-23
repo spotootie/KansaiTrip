@@ -8,7 +8,7 @@
   <meta name="description" content="Kansai Adventure — Kyoto × Osaka travel companion with an optional 16-bit mode.">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Kansai">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -66,7 +66,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         </button>
         <div class="text-size-wrap">
-          <button class="icon-button text-size-btn" id="textSizeBtn" type="button" aria-label="Text size" aria-expanded="false" aria-controls="textSizePanel" title="Text size"><span aria-hidden="true">A<small>A</small></span></button>
+          <button class="icon-button text-size-btn" id="textSizeBtn" type="button" aria-label="Display: text size and theme" aria-expanded="false" aria-controls="textSizePanel" title="Display"><span aria-hidden="true">A<small>A</small></span></button>
           <div class="text-size-panel" id="textSizePanel" role="group" aria-label="Text size" hidden>
             <div class="text-size-title">Text size</div>
             <div class="seg">
@@ -74,6 +74,12 @@
               <button type="button" data-size="100">Default</button>
               <button type="button" data-size="112.5">Large</button>
               <button type="button" data-size="125">Larger</button>
+            </div>
+            <div class="text-size-title theme-title">Theme</div>
+            <div class="seg" id="panelTheme">
+              <button type="button" data-theme-mode="auto">Device</button>
+              <button type="button" data-theme-mode="light">Light</button>
+              <button type="button" data-theme-mode="dark">Dark</button>
             </div>
           </div>
         </div>
