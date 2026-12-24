@@ -862,3 +862,9 @@ html[data-ui-mode="modern"] .encyclopedia-fact.is-unconfirmed { background:var(-
   .ui-mode-drawer{display:flex!important}
   .topbar .icon-button,.topbar .hist-btn{border-color:transparent}
 }
+
+/* ---- How to Use (js/tour.js, js/howto-sheet.js) ---- */
+a.nav-item { text-decoration:none; }
+.foot-help { display:inline-block; padding:12px 14px; font-size:1rem; font-weight:700; }
+html[data-ui-mode="pixel"] :is(.hw-layer,.hw-offer,.hws) { --surface:var(--panel); --ink-2:var(--ink); --ink-3:var(--muted); --rule:var(--line); --tint:var(--paper-2); --accent-ink:#241d32; --focus:var(--accent); }
+@media (max-width:800px) { .hw-offer { bottom:calc(76px + env(safe-area-inset-bottom,0px)) !important; } }

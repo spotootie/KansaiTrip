@@ -173,12 +173,14 @@ function goBack() {
 function goForward() {
   if (canGoForward()) window.history.forward();
 }
+let lastIdx = 0;   // place in history of the screen we were on, for addresses reached through a #/ link (How to Use)
 function histIdx() { return window.history.state?.idx || 0; }
 function canGoForward() {
   let max = 0; try { max = Number(sessionStorage.getItem("kansai-hist-max") || 0); } catch {}
   return histIdx() < max;
 }
 function updateHistButtons() {
+  lastIdx = histIdx();
   const back = document.querySelector("#backButton"), fwd = document.querySelector("#forwardButton");
   if (back) back.disabled = histIdx() <= 0;
   if (fwd) fwd.disabled = !canGoForward();
@@ -683,6 +685,10 @@ function globalSearchItems() {
     kind:"day", icon:"🗓", title:part.title, meta:`${part.startDate} → ${part.endDate}`,
     search:[part.title,part.description].join(" ").toLowerCase(), action:`data-view="itinerary" data-date="${part.startDate}"`
   }));
+  (window.HowTo ? window.HowTo.searchEntries() : []).forEach(e => items.push({
+    kind:"howto", icon:"📖", title:e.title, meta:"Guide", search:(e.title + " " + e.text).toLowerCase(),
+    action:`onclick="location.hash='${e.href}'"`
+  }));
   return items;
 }
 
@@ -1055,6 +1061,11 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 
 window.addEventListener("popstate", event => {
+  if (!event.state) {   // a #/ link adds an entry without a place in history: give it one so Back and Forward keep working
+    const idx = lastIdx + 1;
+    try { sessionStorage.setItem("kansai-hist-max", String(idx)); } catch {}
+    safeHistory("replaceState", { ...routeFromUrl(), idx }, window.location.href);
+  }
   const route = { ...routeFromUrl(), ...(event.state || {}) };
   applyRoute(route, { scroll: event.state?.scrollY || 0 });
 });

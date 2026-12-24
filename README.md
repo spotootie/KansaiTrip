@@ -103,3 +103,8 @@ Expanded source-backed practical details for additional itinerary destinations, 
 - `data/place-facts.json` (+ generated `data/place-facts.js`) holds hours, closures, admission, recommended visit time, best time and address for each place, with the sources behind each field.
 - Fields a source could not confirm are shown as **Not confirmed / Unconfirmed** — never filled with a guess. The **Fact check** screen lists every gap by city.
 - To correct a fact: edit `data/place-facts.json`, then regenerate the module with `node scripts/build-place-facts.mjs`.
+
+
+## R8 — How to Use (Dec 24, 2026)
+- **How to Use** (menu and footer, `#/how-to-use`): short guides to each part of the app, with a guided tour on the real screens. The words and steps are in `data/howto.js`; `js/tour.js` is the shared engine and is the same file in every app. `js/howto-sheet.js` shows it over the current screen.
+- Service-worker cache bumped to r8.

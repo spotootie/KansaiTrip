@@ -1,7 +1,10 @@
 const PREFIX = 'kansai-adventure-';
-const VERSION = PREFIX + 'r7-top-bar-2026-12-23';
+const VERSION = PREFIX + 'r8-how-to-use-2026-12-24';
 const APP_SHELL = [
   "./js/offline.js",
+  "./data/howto.js",
+  "./js/tour.js",
+  "./js/howto-sheet.js",
   "./offline-files.json",
   "./",
   "./index.html",
